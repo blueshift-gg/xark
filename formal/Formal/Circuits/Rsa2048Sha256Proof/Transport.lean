@@ -105,7 +105,7 @@ theorem sigmaW_byte (σ : ℕ → F) {b : ℕ} (hb : b < 32) :
     congr 1
     omega
   rw [sigmaW, rhoF_byte (by omega) h2, rhoByte]
-  simp only [LC.eval, List.map_map, Function.comp_def, List.sum_nil, add_zero, zero_add,
+  simp only [LC.eval, List.map_map, Function.comp_def, zero_add,
     Xark.Templates.Add32.sum_map_range, hidx, Nat.cast_pow, Nat.cast_ofNat]
 
 /-- The fabricated `to_bits` witness: digest bit `s + 1`. -/
@@ -219,9 +219,9 @@ theorem wbit_eval_zero (σ : ℕ → F) {b : ℕ} (hb : b < 32) :
   have hw : (wbitGLC b 0).eval (sigmaW σ)
       = sigmaW σ (8262 + b) - ∑ s ∈ Finset.range 7,
           (2 : F) ^ (s + 1) * sigmaW σ (wbitBase b + s) := by
-    simp only [wbitGLC, wbitTerms, if_true, LC.eval, List.map_cons, List.map_nil, List.sum_cons,
-      List.sum_nil, zero_add, List.map_map, Function.comp_def, Xark.Templates.Add32.sum_map_range,
-      neg_mul, Finset.sum_neg_distrib, Nat.cast_pow, Nat.cast_ofNat]
+    simp only [wbitGLC, wbitTerms, if_true, LC.eval, List.map_cons, List.sum_cons,
+      zero_add, List.map_map, Function.comp_def, Xark.Templates.Add32.sum_map_range,
+      neg_mul, Finset.sum_neg_distrib]
     ring
   rw [hw, sigmaW_byte σ hb]
   have hsum : (∑ s ∈ Finset.range 7, (2 : F) ^ (s + 1) * sigmaW σ (wbitBase b + s))

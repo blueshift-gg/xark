@@ -482,6 +482,7 @@ def spT2Val (σ : ℕ → F) : ℕ :=
         (Src.val (.var (aBaseOf 61)) σ) (Src.val (.var (aBaseOf 60)) σ)
 
 set_option maxHeartbeats 400000 in
+-- The four gadget runs plus the feed-forward exceed the default heartbeat budget.
 /-- **Round 63.** The four gadget runs' outputs are the round's raw `T1` (its `K[63]` part
 kept separate) and `T2`; the feed-forward's lane 0 therefore carries `T1 + T2` and lane 4
 `d + T1`, and both sums are below `2³⁷`, i.e. the shapes `Xark.Sha256Spec.round` reads (no
@@ -619,6 +620,7 @@ weighted sum `Σ 2ⁱ·gᵢ + Σ 2ⁱ·(fᵢ − gᵢ)·eᵢ`. The second sum is
 `spR1ChCoeff` terms carry (integer coefficients, possibly negative). -/
 
 set_option maxHeartbeats 400000 in
+-- The four gadget runs plus the feed-forward exceed the default heartbeat budget.
 /-- **The folded `Ch`'s value.** With `f = IV e` (`ivWord 4`) and `g = IV f` (`ivWord 5`)
 constant, the `e'` plug's folded `Ch` terms plus `g`'s constant are `Ch(e, f, g)`. -/
 theorem spChFold (e : ℕ) (σ : ℕ → F) (he : ∀ i < 32, IsBit (σ (e + i))) :
@@ -738,6 +740,7 @@ theorem spKonstBits_val (w : ℕ) (σ : ℕ → F) :
   split <;> simp [spOne_val]
 
 set_option maxHeartbeats 400000 in
+-- The four gadget runs plus the feed-forward exceed the default heartbeat budget.
 /-- **Round 1.** From the round's segments, the two working words' bits and `W[1]`'s bound,
 the two reductions give SHA-256's `e'` and `a'`. The `e'` plug's `Ch(e, IV e, IV f)` is the
 folded linear form (`spChFold`), and the `Maj` run's second and third operands are IV

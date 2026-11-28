@@ -335,52 +335,52 @@ theorem xseg_call_lt {n : ℕ} {c : Call} (h : xseg n = .call c) :
 theorem xstepSegs_window (t : ℕ) (ht : 16 ≤ t) (ht' : t ≤ 61) :
     ((List.range (xstepSegs t).length).map fun j => xseg (xstepSegStart t + j)) = xstepSegs t := by
   interval_cases t
-  exact xstep_eq_16
-  exact xstep_eq_17
-  exact xstep_eq_18
-  exact xstep_eq_19
-  exact xstep_eq_20
-  exact xstep_eq_21
-  exact xstep_eq_22
-  exact xstep_eq_23
-  exact xstep_eq_24
-  exact xstep_eq_25
-  exact xstep_eq_26
-  exact xstep_eq_27
-  exact xstep_eq_28
-  exact xstep_eq_29
-  exact xstep_eq_30
-  exact xstep_eq_31
-  exact xstep_eq_32
-  exact xstep_eq_33
-  exact xstep_eq_34
-  exact xstep_eq_35
-  exact xstep_eq_36
-  exact xstep_eq_37
-  exact xstep_eq_38
-  exact xstep_eq_39
-  exact xstep_eq_40
-  exact xstep_eq_41
-  exact xstep_eq_42
-  exact xstep_eq_43
-  exact xstep_eq_44
-  exact xstep_eq_45
-  exact xstep_eq_46
-  exact xstep_eq_47
-  exact xstep_eq_48
-  exact xstep_eq_49
-  exact xstep_eq_50
-  exact xstep_eq_51
-  exact xstep_eq_52
-  exact xstep_eq_53
-  exact xstep_eq_54
-  exact xstep_eq_55
-  exact xstep_eq_56
-  exact xstep_eq_57
-  exact xstep_eq_58
-  exact xstep_eq_59
-  exact xstep_eq_60
-  exact xstep_eq_61
+  · exact xstep_eq_16
+  · exact xstep_eq_17
+  · exact xstep_eq_18
+  · exact xstep_eq_19
+  · exact xstep_eq_20
+  · exact xstep_eq_21
+  · exact xstep_eq_22
+  · exact xstep_eq_23
+  · exact xstep_eq_24
+  · exact xstep_eq_25
+  · exact xstep_eq_26
+  · exact xstep_eq_27
+  · exact xstep_eq_28
+  · exact xstep_eq_29
+  · exact xstep_eq_30
+  · exact xstep_eq_31
+  · exact xstep_eq_32
+  · exact xstep_eq_33
+  · exact xstep_eq_34
+  · exact xstep_eq_35
+  · exact xstep_eq_36
+  · exact xstep_eq_37
+  · exact xstep_eq_38
+  · exact xstep_eq_39
+  · exact xstep_eq_40
+  · exact xstep_eq_41
+  · exact xstep_eq_42
+  · exact xstep_eq_43
+  · exact xstep_eq_44
+  · exact xstep_eq_45
+  · exact xstep_eq_46
+  · exact xstep_eq_47
+  · exact xstep_eq_48
+  · exact xstep_eq_49
+  · exact xstep_eq_50
+  · exact xstep_eq_51
+  · exact xstep_eq_52
+  · exact xstep_eq_53
+  · exact xstep_eq_54
+  · exact xstep_eq_55
+  · exact xstep_eq_56
+  · exact xstep_eq_57
+  · exact xstep_eq_58
+  · exact xstep_eq_59
+  · exact xstep_eq_60
+  · exact xstep_eq_61
 
 /-- `Sat` is row-wise on the segments. -/
 theorem sat_iff_forall {C : List Seg} {σ : ℕ → F} :
@@ -616,3 +616,4 @@ theorem xW_eq_schedVal (t : ℕ) (ht : t < 62) (σ : ℕ → F)
           ih (t - 16) (by omega) (by omega)]
       exact (schedVal_step (xws σ) hge (by omega) (xws_length σ)).symm
 
+end Xark.Circuits.Rsa2048Sha256Proof
