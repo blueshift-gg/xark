@@ -4,6 +4,125 @@ Before 1.0, a release that changes any circuit bumps the minor version, and each
 such circuit is listed under "Circuits that changed": its keys must be made
 again. See the toolchain policy in [docs/toolchain.md](docs/toolchain.md#toolchain-policy).
 
+## Unreleased
+
+### Added
+
+- `xark-rsa`: RSA-2048 PKCS#1 v1.5 SHA-256 verification with a zkGolf-style
+  256-byte/32-byte octet public input packed in-circuit to a 25×82-bit internal
+  chain, a 17×121 whole-number API, lazy reduction, a fused terminal multiply,
+  and a generated RSA-2048 KAT that also hashes the test message on the host.
+  The typed `verify_sha256`/`verify_sha256_words` entry points range-check their
+  limbs, so a `Bignum::new` caller is safe.
+- `examples/rsa2048`: the byte-input example and generated KAT; 125,856 constraints
+  (157,451 before the golf; the group carry is a witnessed `num / 2^164` pinned by
+  two rows, which the export below needs).
+- The words (17×121) circuit's Lean composition is complete, as
+  `Formal/Circuits/Rsa2048/Words*.lean`: the input-reader bounds, the `convert_wide`
+  value identity and the 2048-bit modulus, `minus_one(n) = n − 1` and `sig < n`, the
+  16 square identities, the chain congruence `EM ≡ sig^65537 (mod n)`, and the
+  terminal call's EM array bound. The end-to-end 17×121 statement is proved with no
+  hypothesis (`w_verify_wide`); the `digest = H(M)` composition is the separate
+  `examples/rsa2048_sha256` example's, whose digest is computed in-circuit.
+- `examples/rsa2048_words`: the whole-number 17×121 entry point (`verify_sha256`),
+  sharing `rsa2048`'s generated RSA vector. The modulus and signature are
+  input-reader-range-checked `Bignum<17, 121>` limbs that `convert_wide` re-limbs to
+  the 25×82 chain; the digest is the 32 public bytes, so this entry point proves the
+  RSA relation for that digest, not that the digest is any message's SHA-256. Its
+  `require_lt` LC plugs are the one coverage allowlist entry the example adds (the
+  caller's limb bounds are `convert_wide`'s range rows). The circuit is exported and
+  hash-gated (`fnv1a64:1758a6b6ad3aeb24`, 139,868 rows in 89 segments).
+- `examples/rsa2048_sha256`: the digest is computed in-circuit. A private 53-byte
+  message goes through `xark_sha256::sha256` (one padded block), and its eight
+  32-bit words feed `xark_rsa::verify_sha256_words`, so the statement is RFC 8017's
+  RSA relation with `digest = H(M)`; 157,438 rows and 156,460 constraints, sharing
+  `rsa2048`'s key. The circuit is exported and hash-gated
+  (`fnv1a64:6cd9149823d46029`, 11,254 segments), and its Lean side is complete in
+  `Formal/Circuits/Rsa2048Sha256Proof/`: `x_hEm` bounds the terminal call's `r`
+  array from the 256 `require_bool` rows, `xchainEm_eq` reads the encoded message
+  as `EM_PREFIX + Σ_j digestBit_j·2^j`, and `Transport.lean`/`XVerify.lean` transfer
+  the proved words composition along the tail's single piecewise
+  variable→linear-combination substitution `rhoF` (the words digest byte and its
+  `to_bits` witnesses fabricated from the new digest bits, which `wbit_eval` turns
+  into the new digest bits). The 25-row EM glue is not a special case: it is
+  `Transport.row_87`, the same `rhoF` pullback as every other segment. So
+  `x_verify_wide` holds, `x_verify_wide_full` adds `EM < n`, and
+  `x_end_to_end_canonical` states the RFC 8017 check `sig^65537 mod n = EM`;
+  `XConvert.lean`'s `xChainN_eq_public`/`xSig_eq_public` write `n` and `sig` as the
+  public input's 17×121 limbs. The SHA-256 half models the 46 schedule steps
+  and all 64 rounds of the export (`decide +kernel` per round block), proves
+  the FIPS 180-4 schedule recurrence and round relation, and composes them into
+  `Xark.Sha256Spec.rounds`. `Digest.lean`'s `x_digest_bit` then identifies the 256
+  digest-bit variables with the bits of `Xark.Sha256Spec.sha256` of the private
+  message bits, `x_end_to_end` states
+  `sig^65537 ≡ EM_PREFIX + Σ_j H(M)_j·2^j (mod n)`, and `x_kat` pins the digest at
+  the example's message. The composition is per-circuit for this one message
+  length, not a reusable `sha256` gadget contract.
+- Lean templates and proofs for `require_lt::<17, 121>`,
+  `require_lt::<25, 82>`, and `range_check_limbs::<17, 121>`, plus the 25×82
+  chain's `range_check_q`, `range_check_r` (`Formal/RangeDerived.lean`) and
+  `grouped_column_step` (the 89-bit carry certificate), and the carry telescope
+  `Xark.Rsa.GroupedColumns.soundness` (`Formal/GroupedColumns.lean`), its
+  limb reading (`val_mul`, `mul_eq`: `a·b = q·m + r` over the integers, with
+  `square_lazy` and `fused_final` as the `b = a` and `r = em` cases), and
+  the field→integer carry step (`Formal/GroupedCarry.lean`: the template's output
+  is the numerator times `2^-164`, and a canonical numerator below `2^253` gives
+  `num = 2^164 · k` over the integers), and the chain's top level
+  (`Formal/RsaChain.lean`: the 2048-bit modulus bound, the 16-squaring
+  congruence, and `em ≡ sig^65537 (mod n)` from the step identities), and
+  `convert_wide`'s carry chain (`Formal/RsaConvert.lean`: the 25 rows telescope
+  to the same 2048-bit number in the other limb width), and `bytes_to_wide`'s
+  packing (`Formal/RsaBytes.lean`: the 25 limbs recombine to the bit string and
+  the big-endian byte string is that same value), and the whole circuit as
+  segments (`Formal/Circuits/Rsa2048.lean`: 125,856 rows in 597 segments,
+  hash-gated by `CircuitHash.lean`), and the EM vector (`Formal/RsaEm.lean`: the
+  constant is the RFC 8017 prefix, checked by `decide +kernel`), and its calls'
+  contracts at the circuit level (`Formal/Rsa2048Calls.lean`: 17 chain calls
+  (16 `grouped_columns_square`, 1 general `grouped_columns`) whose product rows
+  give the integer identity, 17 + 16 range-checked limb vectors, counts by
+  `decide +kernel`), the two chain gadgets themselves
+  (`Formal/GroupedColumnsGadget.lean` and `Formal/GroupedColumnsSquareGadget.lean`:
+  the exported 3,435- and 3,135-row templates modelled, `rows_eq` by
+  `decide +kernel`, and soundness on the limb bounds), the frontend's term
+  normalization (`Formal/Norm.lean`), and the integer shadow that turns a call's plugs into
+  integers (`Formal/Shadow.lean`), so each step needs only the arithmetic bound on
+  its numerator (`carry_of_sat_shadow`). The 17-call assembly that instantiates
+  those identities is Lean-proved too (`docs/security.md` §2.18). The
+  markers regroup `rsa2048`'s keyed rows (its flat rows are unchanged), so a key
+  made for the example before this change must be made again; no released key
+  used it.
+- Lean composition of that circuit (`Formal/Circuits/Rsa2048/Verify.lean`,
+  `Chain.lean`, `Packing.lean`, `PackBound.lean`, `PackBoundW.lean`, `Bits.lean`,
+  `Statement.lean`, `EmBits.lean`): the 17 chain calls reached by segment index
+  and their `grouped_columns(_square)` contracts, the adjacent range checks'
+  limb bounds, the 544 `to_bits` calls' bits and the byte packing's limbs, and
+  `chain_congruence_em`: for every satisfying assignment the RFC 8017 encoded
+  message (prefix plus the digest's bits) is `sig^65537` modulo the modulus, all
+  over the limb vectors the chain calls carry. `ChainBits.lean`/`ByteBits.lean`
+  identify those limbs with the big-endian 256-byte integers of the public
+  modulus and signature inputs, prove `2^2047 ≤ n < 2^2048` from the top-bit glue
+  row, and `EmBytes.lean`'s `chain_congruence_public` states the congruence over
+  the public bytes with the digest as the 32 public digest bytes. No circuit
+  changed.
+- Lean `sig < n` for that circuit (`Formal/Circuits/Rsa2048/SigLt.lean`,
+  `SigLt3.lean`, `SigLt4.lean`, `SigLt5.lean`): s544's `minus_one` glue rows
+  (the `is_zero` bits, the borrow recurrence and `borrow_25 = 0`) telescope to
+  `val (minus_one n) = chainN − 1`, and `require_lt::<25, 82>` at s545 — the
+  first 25 of its plugs are the signature's limb vector — then gives `sig < n`.
+  `VerifyWide.lean` bundles the byte-level facts (`n` is 2048 bits, `sig < n`,
+  the encoded message is below `n`, and it is `sig^65537` mod `n`) as one
+  `verify_wide_spec`; the encoding's range makes the congruence the canonical
+  `sig^65537 mod n = EM` (`rsa_verify_equation`). `Rfc8017.lean` writes RFC 8017's
+  verifier and proves it returns `true` on every satisfying assignment (the
+  statement zk.golf's RSA challenge specifies), with zk.golf's interface
+  assumptions. `docs/security.md` §2.18 now records these as proven rather than as
+  audit residuals. No circuit changed.
+- `sha256_em_bits_82` is a proven gadget: it emits no rows, so its template pins the
+  encoded message's 25 82-bit limb linear combinations, and `Sha256EmBits82.soundness`
+  proves each output limb is `emOut` of the digest bits. `lean-export --check` is 72
+  templates, and its `rsa2048` call is covered with no assumptions (the empty-vector
+  `Consts` obligation, no allowlist entry). No circuit changed.
+
 ## 0.5.0
 
 The generated client crate is named `<name>-client` and carries the circuit's proof

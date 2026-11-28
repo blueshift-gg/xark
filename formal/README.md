@@ -315,10 +315,24 @@ the rows the frontend really emits, and CI fails when the code drifts from them.
 | `Xark.Grumpkin.check_sound` | — (`Formal/GrumpkinOrder.lean`) | a chain that passes `check` lists, at each index, the point `cᵢ·G` for its coefficient `cᵢ` |
 | `Xark.GrumpkinMul.short`, `corr_eq`, `corr254_eq` | `xark_grumpkin`'s offset `O` and the constants `corr()`, `corr254()` (`Formal/GrumpkinMul.lean`) | Grumpkin is `DoubleAdd.Short` (`17` is not a cube mod `r`); `corr = −(2¹²⁸·O)` and `corr254 = −(2²⁵⁴·O)`, by a kernel-checked chain of 254 tangent slopes |
 | `Xark.EcK1.guard_ne`, `slope_free_without_guard`, `noTwoTorsion` | same | the guard rules out `x_P = x_Q`; without it `λ` is free (bug checklist 1); `y² = x³ + 7` has no point with `y = 0` (`−7` is not a cube mod `p`) |
-| `Xark.Templates.RequireLt{3x86,3x85,4x64,24x86}.soundness` | `xark_bignum::require_lt::<L, B>` at each width production uses, on fresh `x`, `m₋₁` (chunked lexicographic compare, `4L + B` rows) | if `x`'s limbs are below `2^B`, every assignment satisfying the rows has `x ≤ m₋₁` as base-`2^B` numbers |
-| `Xark.Templates.RequireLt{3x86,3x85,4x64,24x86}.soundness_consts` | same, with production's constant `m₋₁` | the above for the substituted rows; it needs nothing of the constants |
-| `Xark.Templates.RequireLt{3x86,3x85,4x64,24x86}.is_model` | same | the exported rows are the parametric model of `Formal/RequireLt.lean` (`decide +kernel`); its theorems hold for every `L ≤ 32`, `B + 3 < 253`, but bind the gadget only at these widths |
-| `Xark.Templates.RangeCheckLimbs{8x32,4x64,3x86,3x85}.soundness` | `xark_bignum::range_check_limbs::<L, B>` at each production width (per limb, `B` hinted bits pinned boolean and the recomposition row; `Formal/RangeCheckLimbs.lean`'s blocks) | with no input assumption, every limb is below `2^B` |
+| `Xark.Templates.RequireLt{3x86,3x85,4x64,24x86,17x121,25x82}.soundness` | `xark_bignum::require_lt::<L, B>` at each width production uses, on fresh `x`, `m₋₁` (chunked lexicographic compare, `4L + B` rows) | if `x`'s limbs are below `2^B`, every assignment satisfying the rows has `x ≤ m₋₁` as base-`2^B` numbers |
+| `Xark.Templates.RequireLt{3x86,3x85,4x64,24x86,17x121,25x82}.soundness_consts` | same, with production's constant `m₋₁` | the above for the substituted rows; it needs nothing of the constants |
+| `Xark.Templates.RequireLt{3x86,3x85,4x64,24x86,17x121,25x82}.is_model` | same | the exported rows are the parametric model of `Formal/RequireLt.lean` (`decide +kernel`); its theorems hold for every `L ≤ 32`, `B + 3 < 253`, but bind the gadget only at these widths |
+| `Xark.Templates.RangeCheckLimbs{8x32,4x64,3x86,3x85,17x121}.soundness` | `xark_bignum::range_check_limbs::<L, B>` at each production width (per limb, `B` hinted bits pinned boolean and the recomposition row; `Formal/RangeCheckLimbs.lean`'s blocks) | with no input assumption, every limb is below `2^B` |
+| `Xark.Templates.RangeCheck{Q,R}.soundness` | `xark_rsa::range_check_q` / `range_check_r` (25 `range_derived` blocks of `Formal/RangeDerived.lean`: 24 × 82 bits, then a top limb of 81 / 80; 4073 / 4071 variables) | with no input assumption, q's 24 limbs are below `2^82` and its top below `2^81`; r's top below `2^80` — the quotient bound `q < 2^2049` and the lazy remainder `r < 2^2048` |
+| `Xark.Templates.GroupedColumnStep.soundness` / `pin_eval` | `xark_rsa::grouped_column_step` (a `hint_div_rem` carry, the pin `num − 2^164·k = 0`, the hint's remainder pinned to zero, 88 hinted low bits with the top derived affinely: 91 rows) | with no input assumption the output is below `2^89`, and row 0 gives `num = 2^164·k` in the field — the carry is a witness, not an affine expression, so the next call reads a variable |
+| `Xark.Rsa.GroupedCarry.{carry_row, carry_of_sat, carry_of_sat_shadow, shadow_numZ}` | the step's pin and the field→integer carry (`Formal/GroupedCarry.lean`) | `carry_row`: if the numerator is canonical (`0 ≤ num < r`) and the carry is below `2^89`, then `num = 2^164 · k` **over the integers** (both sides below `2^253 < r`); `carry_of_sat_shadow` derives it straight from `template.Sat` with the shadow machinery, so the only hypothesis left is the arithmetic bound `0 ≤ shadow σ numZ < r` on the numerator written out over the plugs (`shadow_numZ`) |
+| `Xark.Rsa.GroupedColumns.soundness` | — (`Formal/GroupedColumns.lean`): the row-independent integer model of `xark_rsa::grouped_columns`, `d c = lhs c − rhs c`, `W = 2^82`, `Q = 2^164`, `BI = 2^88`, `OFF = 2^252` | `CarrySpec` (the 24 paired carry rows and the top `d 48 + k 23 − BI = 0`) implies `Spec`, the column identity `Σ_{c<49} d c · W^c = 0`; each carry is an integer by the step's `< 2^89` range, and multiplying row `j` by `Q^j` telescopes |
+| `Xark.Rsa.GroupedColumns.{val_mul, mul_eq, square_eq, square_lazy, fused_final}` | the same model (`Formal/GroupedColumns.lean`): `val x = Σ xᵢ·W^i`, and `d c` read out of the limbs as the product's convolution | `val_mul`: `val a · val b = Σ_c conv a b c · W^c`; `mul_eq`: `Spec (cols a b q m r) ⇒ val a · val b = val q · val m + val r` over ℤ; `square_eq`/`square_lazy` are the `b = a` case, `fused_final` the `r = em` case (the terminal multiply against the public encoded message) |
+| `Xark.Rsa.Bytes.{packing, bytes_of_bits, bytes_to_wide}` | — (`Formal/RsaBytes.lean`): `xark_rsa::bytes_to_wide`'s big-endian packing, over ℤ | `packing`: the 25 limbs recombine to the bit string (`Σ_q out_q·2^(82q) = Σ_{j<2048} bits j·2^j`, bijection `(q,t) ↦ 82q+t`); `bytes_of_bits`: a byte string whose bytes are their eight placed bits read big-endian is the same value (`Σ_i bytes_i·256^(255−i) = Σ_j bits j·2^j`, bijection `(i,t) ↦ 8·(255−i)+t`); `bytes_to_wide` composes them, so the octet input and the limbs denote one number |
+| `Xark.Rsa.Convert.{cols_sum, partial_sum, telescoping}` | — (`Formal/RsaConvert.lean`): `xark_rsa::convert_wide`'s 17×121 → 25×82 re-limbing, over ℤ | `cols_sum`: the scattered columns are the input (`Σ_j cols_j·W^j = Σ_i x_i·2^(121 i)`); `partial_sum`: after `k` limbs the outputs' value is the columns' value minus the running carry at `W^k`; `telescoping`: the 25 rows `cols_j + c_{j-1} = W·c_j + y_j` with `c_24 = 0` give `Σ_j y_j·2^(82 j) = Σ_i x_i·2^(121 i)` — the re-limbing proves the value unchanged |
+| `Xark.Rsa.Em.{em82_eq, em}` | — (`Formal/RsaEm.lean`): `xark_rsa::sha256_em_bits_82`, the PKCS#1 v1.5 encoded message | `em82_eq`: `EM82_CONST`'s integer is the RFC 8017 prefix `00 01 ‖ FF^202 ‖ 00 ‖ 30 31 30 0d … 04 20`, checked by `decide +kernel` against the limb literals quoted from the Rust; `em`: adding the digest's 256 bits gives `prefix + Σ_{j<256} bits j · 2^j` (82 bits per limb, the DigestInfo body starting at bit 256) |
+| `Xark.Circuit.{shadow_toF, shadow_eq_of_eval, val_of_mul, shadow_of_products}` | — (`Formal/Shadow.lean`): a linear combination's integer shadow, over any variable type | `shadow_toF`: the field value is the shadow read in `F` (`Σ coeffs · variables`, no bound); `shadow_eq_of_eval`: if that value is the cast of an integer `z` and both shadow and `z` are below `r`, the shadow *is* `z` — a wrap would leave `[0, r)`; `val_of_mul`: a product row's output representative is the product; `shadow_of_products`: a combination whose variables are all product rows' outputs has, as its shadow, the same combination with each variable replaced by its factors' product. These turn a call's plugs into integers, which is the hinge of the composition |
+| `Xark.Circuits.{step_call_spec, q_call_spec, r_call_spec}` | any `.call` segment of a circuit whose template is the rsa gadget (`Formal/RsaCalls.lean`) | `sat_call` gives the call's template a satisfying assignment, so the gadget's `spec` applies at the call site; `mul_row_value` reads a frontend product row as `σ t = A·B` |
+| `Xark.Circuits.{step_calls_bounded, q_calls_bounded, r_calls_bounded}` and `rsa2048_{step,q,r}_calls` | the production circuit (`Formal/Rsa2048Calls.lean`), over `callsOf template C` | under **any** satisfying assignment of `Rsa2048.circuit`, each of its 408 `grouped_column_step` calls has its carry below `2^89` and pinned, its 17 `range_check_q` calls have 24 limbs `< 2^82` and a top `< 2^81`, its 16 `range_check_r` calls a top `< 2^80`; the three counts are `decide +kernel`. Not yet: grouping the 24 step calls of one `grouped_columns` into `carry_spec_of_steps` and the columns' convolution, then the chain |
+| `Xark.Rsa.GroupedColumns.carry_spec_of_steps` | — (`Formal/GroupedColumns.lean`): the Rust loop's `if j = 0 then 2^88 else k (j-1)` shape | one integer equation per step plus the top row give `CarrySpec`, which `soundness` then turns into the column identity |
+| `Xark.Rsa.Chain.{n_bits, squarings, chain}` | — (`Formal/RsaChain.lean`): `verify_wide`'s top level, over ℤ | `n_bits`: low limbs below `2^82` and a top limb `2^79 + t` (`t < 2^79`, what `n_top = 2^79` pins) make the modulus 2048 bits (`2^2047 ≤ n < 2^2048`); `squarings`: a step congruent to `a ↦ a·a` iterates to `a^(2^k)`; `chain`: 16 squarings plus `acc·sig = q·n + em` give `em ≡ sig^65537 (mod n)` — RSA verification with `e = 65537`, from the step identities `square_lazy`/`fused_final` prove |
+
 | `Xark.Templates.{Unpack,Unpack4}.soundness` | `xark_secp256k1::unpack`, `xark_secp256r1::unpack4` (the public 128-bit halves as 4 × 64-bit limbs: `divRem` hints, the limbs' range checks, one packing row per half) | with no input assumption, every limb is below `2⁶⁴` and each half is exactly its two limbs' value |
 | `Xark.Templates.{Unpack8K1,Unpack8R1}.soundness` | `unpack8` of both curves (the same as 8 × 32-bit limbs, three chained splits per half) | every limb below `2³²`, each half exactly its four limbs' value |
 | `Xark.Templates.{MuxpK1,MuxpR1,Mux}.soundness`, `MuxModel.select_bit` | `muxp` of both secp curves (16 limbs) and `xark_ed25519::mux` (24 limbs): one row `s·(aⱼ − bⱼ) = wⱼ` per limb, output `bⱼ + wⱼ`; `select8` is a tree of these calls | with no input assumption the outputs are `bⱼ + s·(aⱼ − bⱼ)`, so `a` at `s = 1` and `b` at `s = 0` |
@@ -346,6 +360,21 @@ inside the circuit. secp256k1_ecdsa: 619 template calls of 12 templates, 4 folde
 `mul_cert_k1` calls (`phi_x`'s multiplication by the constant `β`), 745 glue rows (the
 `xor` and `d·(2y − 2p)` products of the digit selectors). Not yet proven: that each
 call's plugs meet its `Assumptions` (the allowlist's prose), and the top-level statement.
+
+rsa2048: 125,856 rows in 597 segments over 3 files (`fnv1a64:860142cc226105b8`),
+a few MB committed. It exports at all because the carry is a witness: with the old affine
+carry the same export was 30 MB, since each step's plug nested the previous output's
+linear combination. Its calls' counts (16 `grouped_columns_square` + 1 `grouped_columns`, 17
+`range_check_q`, 16 `range_check_r`) and their per-call contracts are theorems
+(`Formal/Rsa2048Calls.lean`), the two chain gadgets' contracts are proven row by row
+(`Formal/GroupedColumnsGadget.lean`, `Formal/GroupedColumnsSquareGadget.lean`), and
+every call's `Assumptions` are vacuous for these gadgets. The 17-call assembly (the
+chain's limb vectors across calls, the q/r bounds) and the top-level statement are also
+proved: `Formal/Circuits/Rsa2048/VerifyWide.lean`'s `verify_wide_spec`
+(`2^2047 ≤ n < 2^2048`, `sig < n`, `EM < n`, `EM ≡ sig^65537 (mod n)`) and
+`rsa_verify_equation` (`sig^65537 mod n = EM`). The 17×121 words circuit and the
+in-circuit-hash example have the corresponding statements (`w_verify_wide`,
+`x_verify_wide_full`); `docs/security.md` §2.18 is the whole story.
 
 
 ### Adding a proven gadget
@@ -502,6 +531,25 @@ lake build           # check all proofs (seconds, once mathlib is cached)
 
 CI runs this on every push via [`.github/workflows/lean.yml`](../.github/workflows/lean.yml).
 
+The RSA-SHA-256 composition is the exception to "seconds": each of
+`RoundsChecks0.lean` … `RoundsChecks5.lean` runs one `decide +kernel` per emitted round
+block over a shard of the 58 regular rounds, about 4.5 minutes of kernel time per
+module. Build them as individual targets, one at a time, so `lake` records each module's
+trace:
+
+```sh
+# from formal/
+for n in 0 1 2 3 4 5; do
+  lake build Formal.Circuits.Rsa2048Sha256Proof.RoundsChecks$n
+done
+lake build   # replays the traced modules in about two minutes
+```
+
+A parallel monolithic `lake build` (two or more jobs) exhausts the memory of the machine
+these gates were measured on: each process holds the 6.6 MB circuit export plus the
+kernel's terms, 10–20 GB. Building the six targets first is the workaround; the final
+`lake build` then only replays them.
+
 [`Formal/EcdsaVerify.lean`](Formal/EcdsaVerify.lean) — textbook ECDSA verification
 as a predicate, and a statement that assembles it from per-step hypotheses
 (`s·w = 1`, `u₁ = e·w`, `u₂ = r·w`, two ladders, a final add). Parametric over the
@@ -570,9 +618,10 @@ identities. Models no current gadget emits: `Formal/Curve.lean`'s flagged additi
 `Formal/Ecdsa.lean`'s ladder, `Formal/NonNative.lean`'s unsigned-carry column chain,
 `Formal/EcdsaVerify.lean`.
 
-Not yet proven: that the template calls compose into a whole circuit (each call's plug
-`Assumptions`, then a top-level statement; `Formal/Circuits/` is the first step), the
-rows outside `#[gadget]` calls, and completeness.
+Not yet proven for circuits other than the RSA-2048 examples (which have end-to-end
+statements; see `docs/security.md` §2.18): that the template calls compose into a whole
+circuit (each call's plug `Assumptions`, then a top-level statement), the rows outside
+`#[gadget]` calls, and completeness.
 
 What remains scoped out of Lean:
 * External audit, fuzzing-extension, and Kani work on the on-chain

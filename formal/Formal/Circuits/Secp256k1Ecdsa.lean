@@ -29,6 +29,10 @@ set_option linter.style.longLine false
 namespace Xark.Circuits.Secp256k1Ecdsa
 open Xark.Circuit Xark.R1cs
 
+         -- A circuit of a few thousand segments is a list literal deep enough to exceed
+-- the default recursion depth.
+set_option maxRecDepth 100000
+
 /-- The compiler's hash of the 227713 rows (`lean-export`'s `circuit_hash`). -/
 def expected : String := "fnv1a64:b41276f8461c4ed2"
 

@@ -49,7 +49,12 @@ binary under `it/`) plus workspace unit tests, including:
 
 Per-gadget soundness over the exported rows, hand-restated models, and the frontend's
 rewrites and minimizer certificates. CI-gated by `.github/workflows/lean.yml`; the axiom
-check rejects any proof depending on `sorryAx`. Coverage (theorem names → modules):
+check rejects any proof depending on `sorryAx`. **Proof depth varies and the entries
+below say which is which**: some are *end-to-end* (a theorem about the whole circuit's
+satisfying assignments, e.g. RSA-2048's three entry points), others are per-op proofs
+plus KATs (e.g. SHA-256's compression: its `Ch`/`Maj`/`Σ`/`σ` rows are the proven
+templates, and the whole-circuit composition is proved only per circuit, for
+`examples/rsa2048_sha256`). Coverage (theorem names → modules):
 
 * **Gadget templates (proofs over the exported rows)** — each `#[gadget]` harness under
   `formal/templates/` has `Xark.Templates.<Gadget>.soundness` over the rows the frontend
@@ -70,9 +75,32 @@ check rejects any proof depending on `sorryAx`. Coverage (theorem names → modu
   gadget emits.
 * **SHA-256** — FIPS 180-4 definitions and per-bit lemmas (`rotr_sound`, `shr_sound`,
   `xor32_sound`, …, `MessageScheduleStep_iff`) and the identities behind `compress`'s
-  fused reductions (`newA_of_newE`, `feedForward_fused`) (`Formal.Sha256`). `compress`'s
-  Ch, Maj and Σ/σ rows are the `ch` / `maj3` / `xor3` templates; no theorem is about its
-  whole rows.
+  fused reductions (`newA_of_newE`, `feedForward_fused`) (`Formal.Sha256`), plus the
+  executable single-block spec (`Formal.Sha256Spec`: schedule, 64 rounds, padding). Its
+  KAT pins that spec at the example's one 53-byte message, not across lengths.
+  `compress`'s Ch, Maj and Σ/σ rows are the `ch` / `maj3` / `xor3` templates. There is
+  no reusable `sha256` gadget contract: what binds a whole SHA-256 circuit is the
+  per-circuit composition in the next bullet.
+* **RSA-2048 (PKCS#1 v1.5, SHA-256, `e = 65537`)** — the circuit family whose *whole
+  composition* is proved, end to end over the exported rows. Byte path
+  (`examples/rsa2048`): `Formal/Circuits/Rsa2048/*` (`verify_wide_spec`: 2048-bit `n`,
+  `sig < n`, `EM < n`, `EM ≡ sig^65537 (mod n)`; `chain_congruence_public` for the octet
+  statement; `rsa_verify_equation`, `sig^65537 mod n = EM`;
+  `Rfc8017.verifySignature_true` against RFC 8017's verifier). Whole-number path
+  (`examples/rsa2048_words`): `w_verify_wide`, no hypothesis — the terminal call's EM
+  array bound is `WordsEm.w_hEm`. In-circuit-hash path (`examples/rsa2048_sha256`):
+  `Rsa2048Sha256Proof/XVerify.lean`'s `x_verify_wide_full` and
+  `x_end_to_end_canonical`, and `Digest.lean`'s `x_digest_bit` (the 256 digest-bit
+  variables are the bits of `Xark.Sha256Spec.sha256` of the private message bits),
+  `x_end_to_end` and `x_kat` — so for that one 53-byte message the digest is proved
+  equal to `Sha256Spec.sha256` of the message bits, not taken as an input. The encoded
+  message is pinned to the RFC prefix
+  by `decide +kernel` against `EM82_CONST`'s limbs (`RsaEm.em82_eq`), not trusted.
+  Axioms: Lean's standard three only (`AxiomCheck.lean`); rows hash-gated
+  (`CircuitHash.lean`); every gadget call covered (`--coverage`). The `digest = H(M)`
+  binding is per-circuit (`Sha256Spec` plus the proof over this circuit's rows), not a
+  reusable SHA-256 gadget contract. Not proved: anything about `n`'s key structure —
+  the allowlist is the trust boundary.
 * **Concrete point groups** — `Secp256k1Point`, `Secp256r1Point`, `GrumpkinPoint`
   (`Formal.*Group`): all three are mathlib `WeierstrassCurve.Affine.Point` aliases
   inheriting `AddCommGroup` via `inferInstance`. The three base-field primes are proven
