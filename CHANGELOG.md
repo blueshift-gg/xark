@@ -13,7 +13,11 @@ again. See the toolchain policy in [docs/toolchain.md](docs/toolchain.md#toolcha
   chain, a 17×121 whole-number API, lazy reduction, a fused terminal multiply,
   and a generated RSA-2048 KAT that also hashes the test message on the host.
   The typed `verify_sha256`/`verify_sha256_words` entry points range-check their
-  limbs, so a `Bignum::new` caller is safe.
+  limbs, so a `Bignum::new` caller is safe. The conformance suite is a CAVP-format
+  vector file (`tests/vectors/`, OpenSSL-generated because CAVP's `SigVer15` varies
+  the exponent and the gadget fixes `e = 65537`) run through both entry points by
+  `tests/cavp.rs`, plus a differential test against RustCrypto's `rsa` crate for the
+  vectors and for freshly generated keys.
 - `examples/rsa2048`: the byte-input example and generated KAT; 125,856 constraints
   (157,451 before the golf; the group carry is a witnessed `num / 2^164` pinned by
   two rows, which the export below needs).

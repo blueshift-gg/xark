@@ -22,6 +22,8 @@ xark-bignum.workspace = true
 hex.workspace = true
 sha2.workspace = true
 num-bigint.workspace = true
+rand.workspace = true
+rsa.workspace = true
 xark-ir.workspace = true
 xark-test-harness = { path = "../../crates/test-harness" }
 

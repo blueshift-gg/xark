@@ -490,7 +490,10 @@ The 17×121 (whole-number) example gets the same treatment in
 calls' digest bits, and each of those bits is 0 or 1 by the gadget's contract over the
 same rows, so `weighted_ltW` puts every limb below `2^82` — the words analogue of the
 byte path's `EmBits`/`PackBound`. `w_verify_wide` bundles the facts as
-`2^2047 ≤ n < 2^2048 ∧ sig < n ∧ EM ≡ sig^65537 (mod n)`, with no hypothesis left.
+`2^2047 ≤ n < 2^2048 ∧ sig < n ∧ EM ≡ sig^65537 (mod n)`, with no hypothesis left. A
+failed check leaves the circuit unsatisfiable — the prover cannot produce a proof — so
+rejection is not a `false` return; the crate's tests pin `sig == n`, `sig > n`, a
+2047-bit `n`, a flipped signature byte and a tampered digest, on both entry points.
 
 `examples/rsa2048_sha256` closes the remaining gap in the *circuit*: the message is
 private, `xark_sha256::sha256` hashes it in-circuit (53 bytes, one padded block), and

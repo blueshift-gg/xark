@@ -32,6 +32,12 @@ binary under `it/`) plus workspace unit tests, including:
   vs reference crates. Fixtures are being regenerated directly from xark circuits.
 * **NIST/RFC official vectors** — FIPS 180-4 §B (SHA-256), FIPS 202 §C (SHA-3), RFC 7693
   §B (BLAKE2s), official BLAKE3 `test_vectors.json`, FIPS 197 §B + CAVP (AES-128).
+  RSA-2048 is the exception: NIST's CAVP `SigVer15` uses random public exponents and the
+  gadget fixes `e = 65537`, so its conformance vectors are OpenSSL-generated in the CAVP
+  format (`gadgets/xark-rsa/tests/vectors/`) and cross-checked against RustCrypto's `rsa`
+  crate (`gadgets/xark-rsa/tests/differential.rs`); the NIST file can be added beside
+  them if the exponent ever becomes an input. `tests/cavp.rs` runs every vector through
+  both entry points.
 * **Lean ↔ R1CS bridge** (`crates/lang/tests/snapshot.rs`) — thirteen tests pin
   multiplication-gate counts, most of circuits a hand-restated Lean model describes, so
   drift there forces a re-check.

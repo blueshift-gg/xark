@@ -149,12 +149,22 @@ digest.
 
 ## Tests
 
-## Tests
-
 * `tests/known_answer.rs` verifies a generated RSA-2048 key and a PKCS#1 v1.5
   SHA-256 signature over a test message, through both the byte and whole-number
   paths. It also checks on the host that the digest is SHA-256 of the test
   message; the circuit receives only `n`, `sig`, and `digest`.
+* `tests/vectors/cavp_pkcs1v15_sha256_2048.rsp` is a CAVP-style vector file: 13
+  cases (4 accept, 9 reject — a SHA-384 signature, a signature for another message,
+  corrupted signature bytes, and out-of-range representatives). It is *generated*
+  with OpenSSL (see the file header): NIST's CAVP `SigVer15_186-3.rsp` uses random
+  public exponents and this crate fixes `e = 65537`, so the NIST file does not apply;
+  if the exponent ever becomes an input it can be added beside this one.
+* `tests/cavp.rs` runs every vector through **both production entry points** — the byte
+  circuit and the whole-number 17×121 circuit — and requires the same verdict from
+  each; `tests/differential.rs` re-checks each vector against RustCrypto's `rsa` crate
+  and, for freshly generated keys, signs with `rsa` and requires both implementations
+  *and* both circuits to agree on valid signatures and on mutations (a flipped
+  signature byte, the wrong message).
 * `tests/optimized.rs` covers generated keys, edge signatures, 2047-bit `n`,
   the RFC 8017 EM, the host `pow` differential, and the underconstrained check.
 * The example test rejects a tampered digest and repeats the test-message hash

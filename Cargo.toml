@@ -75,6 +75,7 @@ sha2 = "0.11.0"
 # (rand_core 0.6). RNGs handed to `Groth16::prove` / `circuit_specific_setup`
 # must implement *that* `RngCore`; rand 0.9/0.10 expose an incompatible trait.
 rand = "0.8"
+rsa = { version = "0.9", features = ["sha2"] }
 rand_chacha = "0.3"
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 

@@ -228,3 +228,167 @@ fn byte_path_n_top_bit_is_rejected_at_the_top_check() {
     let msg = format!("{e:?}");
     assert!(msg.contains("4352"), "expected n_top row 4352 in {msg}");
 }
+
+// --- Adversarial and RFC-conformance cases ---------------------------------
+//
+// The cases above are the happy path and a few one-bit mutations. The ones below
+// pin the *failure* modes a verifier must have (a signature representative out of
+// range, a modulus that is not 2048 bits, a signature whose recovered message has
+// invalid padding) and check the KAT vector itself against RFC 8017's encoding,
+// independently of the circuit.
+
+/// SHA-256's `DigestInfo` prefix (RFC 8017 §9.2, note 1): the DER encoding of
+/// `SEQUENCE { SEQUENCE { OID sha256, NULL }, OCTET STRING }`, 19 octets.
+const DIGEST_INFO_SHA256: [u8; 19] = [
+    0x30, 0x31, 0x30, 0x0d, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x02, 0x01, 0x05,
+    0x00, 0x04, 0x20,
+];
+
+/// The byte path's inputs with both `n` and `sig` given explicitly.
+fn inputs_bytes_full(
+    p: &primitive::PrimitiveProgram,
+    n: [u8; 256],
+    sig: [u8; 256],
+    digest: [u8; 32],
+) -> BTreeMap<u32, String> {
+    let id = |name: &str| {
+        p.vars
+            .iter()
+            .find(|v| v.name == name)
+            .unwrap_or_else(|| panic!("missing `{name}`"))
+            .id
+    };
+    let mut out = BTreeMap::new();
+    for (i, b) in n.iter().enumerate() {
+        out.insert(id(&format!("n[{i}]")), b.to_string());
+    }
+    for (i, b) in sig.iter().enumerate() {
+        out.insert(id(&format!("sig[{i}]")), b.to_string());
+    }
+    for (i, b) in digest.iter().enumerate() {
+        out.insert(id(&format!("digest[{i}]")), b.to_string());
+    }
+    out
+}
+
+/// A 256-byte big-endian rendering of `x`.
+fn bytes_256(x: &BigUint) -> [u8; 256] {
+    let v = x.to_bytes_be();
+    assert!(v.len() <= 256, "value does not fit in 256 bytes");
+    let mut out = [0u8; 256];
+    out[256 - v.len()..].copy_from_slice(&v);
+    out
+}
+
+fn n_biguint() -> BigUint {
+    BigUint::parse_bytes(N_HEX.as_bytes(), 16).unwrap()
+}
+
+fn sig_biguint() -> BigUint {
+    BigUint::parse_bytes(SIG_HEX.as_bytes(), 16).unwrap()
+}
+
+/// The typed path's inputs with `n` and `sig` given as whole numbers.
+fn inputs_typed_full(
+    p: &primitive::PrimitiveProgram,
+    n: &BigUint,
+    sig: &BigUint,
+    digest: [u8; 32],
+) -> BTreeMap<u32, String> {
+    let ids: Vec<u32> = p.vars.iter().take(66).map(|v| v.id).collect();
+    let mut out = BTreeMap::new();
+    for (i, l) in limbs_121(n).into_iter().enumerate() {
+        out.insert(ids[i], l);
+    }
+    for (i, l) in limbs_121(sig).into_iter().enumerate() {
+        out.insert(ids[17 + i], l);
+    }
+    for (i, b) in digest.iter().enumerate() {
+        out.insert(ids[34 + i], b.to_string());
+    }
+    out
+}
+
+/// The RFC 8017 §9.2 encoded message for the test digest: `0x00 0x01`, 202
+/// `0xff`, `0x00`, the 19-octet SHA-256 `DigestInfo` prefix, then the digest.
+fn emsa_pkcs1_v1_5(digest: [u8; 32]) -> Vec<u8> {
+    let mut em = Vec::with_capacity(256);
+    em.extend_from_slice(&[0x00, 0x01]);
+    em.extend(std::iter::repeat_n(0xff, 202));
+    em.push(0x00);
+    em.extend_from_slice(&DIGEST_INFO_SHA256);
+    em.extend_from_slice(&digest);
+    em
+}
+
+#[test]
+fn the_vector_signature_recovers_the_rfc_encoding() {
+    // `sig^65537 mod n` must be exactly RFC 8017's encoding of the digest: this
+    // checks the generated vector (and the encoding the circuit pins) against the
+    // standard, with no circuit involved.
+    let m = sig_biguint().modpow(&BigUint::from(65537u32), &n_biguint());
+    let em = emsa_pkcs1_v1_5(digest());
+    assert_eq!(
+        m.to_bytes_be(),
+        em[1..],
+        "recovered message is not the EMSA encoding"
+    );
+    // The encoding is 256 octets and the leading octet is zero (EM < n).
+    assert_eq!(em.len(), 256);
+    assert_eq!(em[0], 0x00);
+}
+
+#[test]
+fn rejects_sig_equal_to_n() {
+    let p = load_bytes();
+    let n = n_bytes();
+    assert!(
+        solver::solve_and_check(&p, &inputs_bytes_full(&p, n, n, digest())).is_err(),
+        "sig == n must be rejected: the signature representative is out of range"
+    );
+}
+
+#[test]
+fn rejects_sig_above_n() {
+    let p = load_bytes();
+    let n = n_biguint();
+    let sig = bytes_256(&(&n + 1u32));
+    assert!(
+        solver::solve_and_check(&p, &inputs_bytes_full(&p, n_bytes(), sig, digest())).is_err(),
+        "sig > n must be rejected"
+    );
+}
+
+#[test]
+fn rejects_a_flipped_signature_byte() {
+    let p = load_bytes();
+    let mut sig = sig_bytes();
+    sig[255] ^= 1;
+    assert!(
+        solver::solve_and_check(&p, &inputs_bytes_full(&p, n_bytes(), sig, digest())).is_err(),
+        "a signature whose recovered message has invalid padding must be rejected"
+    );
+}
+
+#[test]
+fn rejects_sig_equal_to_n_typed() {
+    let p = load_typed();
+    let n = n_biguint();
+    assert!(
+        solver::solve_and_check(&p, &inputs_typed_full(&p, &n, &n, digest())).is_err(),
+        "the 17x121 path must reject sig == n"
+    );
+}
+
+#[test]
+fn rejects_a_two_thousand_forty_seven_bit_modulus_typed() {
+    let p = load_typed();
+    // Clearing the top bit of `n` leaves a 2047-bit modulus; the `n_top` pin
+    // requires `2^79`, so the circuit must reject it.
+    let n = n_biguint();
+    let n = n - (BigUint::from(1u8) << 2047u32);
+    assert!(
+        solver::solve_and_check(&p, &inputs_typed_full(&p, &n, &sig_biguint(), digest())).is_err(),
+        "a 2047-bit modulus must be rejected"
+    );
+}
