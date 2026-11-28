@@ -294,7 +294,7 @@ theorem xsigmaSegsFrom_calls (w : ℕ → ZLC) (r1 r2 sh n b : ℕ) :
       rcases hs with rfl | hs
       · exact ⟨_, rfl⟩
       · exact ih (b + 2) s hs
-    · simp only [he, Bool.false_eq_true, if_false, List.nil_append, false_or] at hs
+    · simp only [he, Bool.false_eq_true, if_false, List.nil_append] at hs
       exact ih b s hs
 
 /-- Every segment of a model step is a call. -/

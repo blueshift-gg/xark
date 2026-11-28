@@ -19,7 +19,7 @@ is the words tail under a piecewise variable relabelling. This file proves that 
 satisfying assignment of the new circuit induces one of the words circuit, so
 `w_verify_wide` instantiates for it.
 
-The relabelling `rho` is the measured one: words variables `v ≤ 8261` are the two input
+The relabelling `rhoF` is the measured one: words variables `v ≤ 8261` are the two input
 readers (`+53`); `8518 ≤ v ≤ 16745` are the readers' `range_check_limbs` witnesses
 (`+32296`); `v ≥ 16746` are the converted limbs, the q/r witnesses and the chain
 (`+32552`). The words digest region — bytes `8262 + b` and their `to_bits` witnesses
@@ -51,12 +51,6 @@ open Xark.Circuits.Rsa2048 (wbitGLC wbitTerms wbitBase wemCanon wem_eval wseg wc
 
 /-! ## The piecewise relabelling -/
 
-/-- The relabelling *words → new* on the variables that have a counterpart: `+53` below
-the digest region, `+32296` over the `range_check_limbs` witnesses, `+32552` above. The
-words digest variables (`8262 … 8517`) have no image (they are fabricated). -/
-def rho (v : ℕ) : ℕ :=
-  if v ≤ 8261 then v + 53 else if v ≤ 16745 then v + 32296 else v + 32552
-
 /-- Words digest byte `b` = the sum of its eight digest bits, as a combination over the
 new circuit's variables. -/
 def rhoByte (b : ℕ) : GLC :=
@@ -67,7 +61,8 @@ def rhoWit (b s : ℕ) : GLC :=
   LC.var (xDigestBit (8 * (31 - b) + s + 1))
 
 /-- **The substitution** `rhoF`: each words variable becomes a combination over the new
-circuit's variables. The ordinary variables are `LC.var (rho v)`; the fabricated digest
+circuit's variables. The ordinary variables are the relabelled variable (`+53`, `+32296` or
+`+32552`); the fabricated digest
 region becomes the new digest bits. -/
 def rhoF (v : ℕ) : GLC :=
   if v ≤ 8261 then LC.var (v + 53)
@@ -76,7 +71,7 @@ def rhoF (v : ℕ) : GLC :=
   else if v ≤ 16745 then LC.var (v + 32296)
   else LC.var (v + 32552)
 
-/-- **The words assignment induced by the new one**: `rho`-pulled-back off the fabricated
+/-- **The words assignment induced by the new one**: `rhoF`-pulled-back off the fabricated
 digest region, and the fabricated byte/witness values on it. -/
 def sigmaW (σ : ℕ → F) : ℕ → F := fun v => (rhoF v).eval σ
 

@@ -490,7 +490,7 @@ theorem spCh_outs (p0 p1 p2 : ZLC) (base : ℕ) (σ : ℕ → F) :
   rw [Xark.Templates.Ch.outputs_eq]
   simp only [List.map_cons, List.map_nil]
   rw [Xark.R1cs.LC.eval_bind]
-  simp [Call.lift, Call.env, ZLC.toF, LC.eval, LC.var]
+  simp [Call.env, ZLC.toF, LC.eval, LC.var]
 
 /-- A satisfied `ch` call's output line `g + w` is `f` where `e = 1` and `g` otherwise. -/
 theorem spCh_spec (p0 p1 p2 : ZLC) (base : ℕ) (σ : ℕ → F)
@@ -754,7 +754,7 @@ theorem spMaj_sum (start : ℕ) (wa wb wc : ℕ → ZLC) (Wa Wb Wc : ℕ) (σ : 
 
 
 /-- A field bit whose canonical value is `if b then 1 else 0` is that `0/1` element. -/
-theorem spBit_eq_ite {x : F} (hx : IsBit x) {b : Bool} (h : x.val = (if b then 1 else 0)) :
+theorem spBit_eq_ite {x : F} (_hx : IsBit x) {b : Bool} (h : x.val = (if b then 1 else 0)) :
     x = (if b then 1 else 0) := by
   conv_lhs => rw [← ZMod.natCast_zmod_val x]
   rw [h]
@@ -921,7 +921,7 @@ theorem spR0A_plug (σ : ℕ → F) :
 
 /-- **A satisfied `reduce::<N>` call's output bits are bits.** -/
 theorem spReduce_bits {T : Template} (pl : ZLC) (b N : ℕ) (σ : ℕ → F)
-    (hins : T.inputs = [LC.var (.plug 0)]) (houts : T.outputs = Xark.Reduce.modelOutputs)
+    (_hins : T.inputs = [LC.var (.plug 0)]) (houts : T.outputs = Xark.Reduce.modelOutputs)
     (hspec : Xark.Reduce.SpecAt N (T.ins ((⟨T, [pl], b⟩ : Call).lift σ))
       (T.outs ((⟨T, [pl], b⟩ : Call).lift σ))) :
     ∀ i < 32, IsBit (σ (b + i)) := by

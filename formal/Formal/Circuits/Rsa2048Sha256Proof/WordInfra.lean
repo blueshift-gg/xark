@@ -97,11 +97,8 @@ def aBaseOf (j : ℤ) : ℕ :=
   if j = 62 then 39991
   else if 2 ≤ j then vbase j.toNat + 293 else if j = 1 then 18029 else 17701
 
-/-- The initial hash value `H0` as a word list. -/
-def ivWords : List ℕ := Xark.Sha256Spec.H0
-
 /-- IV word `k` (0 = `a` of round 0). -/
-def ivWord (k : ℕ) : ℕ := ivWords.getD k 0
+def ivWord (k : ℕ) : ℕ := Xark.Sha256Spec.H0.getD k 0
 
 /-- The `e`-chain word of round `k`: `e'ₖ` for `k ≥ 0`, the IV's `e`-lane words for
 `k = −1, −2, …` (`e` of round 0 is IV word 4). -/
@@ -175,17 +172,5 @@ def wAllConst (t : ℕ) : ℤ := if t < 16 then wConst t else 0
 
 /-- `W[t]`'s plug as the terminal calls carry it. -/
 def wPlugLC (t : ℕ) : ZLC := ⟨wAllConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wAllTerms t)⟩
-
-/-- The message bit at block position `p` (0-based, most significant bit first within
-each byte): the message's own bits for `p < 424`, then the FIPS 180-4 padding — the `1`
-delimiter at 424, 23 zeros, and the 64-bit big-endian bit length at 448..511. -/
-def blockBitF (σ : ℕ → F) (p : ℕ) : F :=
-  if p < 424 then
-    let byte := σ (p / 8)
-    let j := 7 - p % 8
-    ((if byte.val.testBit j then 1 else 0 : ℕ) : F)
-  else if p = 424 then 1
-  else if p < 448 then 0
-  else ((if (424 : ℕ).testBit (63 - (p - 448)) then 1 else 0 : ℕ) : F)
 
 end Xark.Circuits.Rsa2048Sha256Proof

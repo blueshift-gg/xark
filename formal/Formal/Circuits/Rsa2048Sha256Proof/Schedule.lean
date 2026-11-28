@@ -64,7 +64,7 @@ sixteen words' bit sums as `Xark.Sha256Spec.blockWord`'s values of
 `to_bits` calls and `WordInfra.padByte` to the spec.
 
 The model uses the shared `WordInfra.padByte`/`wPlugLC` directly. (They used to differ: the
-padding table had byte 62 as zero rather than `0x01`, and `blockBitF` dropped the length
+padding table had byte 62 as zero rather than `0x01`, and the padded-block helper dropped the length
 field; `xstep_eq_17`'s constant `σ₁(424) = 14745600` is only reproduced with byte 62 = `1`,
 so that check pins the shared table. Both are fixed now.)
 -/
