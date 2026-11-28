@@ -45,11 +45,7 @@ def spSigmaSegs (start : ℕ) (w : ℕ → ZLC) (r1 r2 sh : ℕ) : List Seg :=
       [w ((i + r1) % 32), w ((i + r2) % 32),
         if i + sh < 32 then w (i + sh) else ⟨0, []⟩], start + 2 * i⟩
 
-theorem spSmallSigma1Segs_eq (start : ℕ) (w : ℕ → ZLC) :
-    spSmallSigma1Segs start w = spSigmaSegs start w 17 19 10 := rfl
 
-theorem spSmallSigma0Segs_eq (start : ℕ) (w : ℕ → ZLC) :
-    spSmallSigma0Segs start w = spSigmaSegs start w 7 18 3 := rfl
 
 /-- A satisfied `σ` run's `i`-th output bit is the parity of its three inputs, i.e.
 `xsigmaBit`. -/
@@ -253,13 +249,6 @@ theorem spVarBits_val (b : ℕ) (σ : ℕ → F)
   rw [h1]
   exact spSrc_bit_val_eq (.var b) σ h hi
 
-/-- A variable word's bits, as the `spVarBits` value hypothesis. -/
-theorem spVarBits_eq (b : ℕ) (σ : ℕ → F) (h : ∀ i < 32, IsBit (σ (b + i)))
-    (i : ℕ) (hi : i < 32) :
-    σ (b + i) = if (Src.val (.var b) σ).testBit i then 1 else 0 :=
-  spSrc_bit_eq (.var b) σ h hi
-
-set_option maxHeartbeats 400000 in
 /-- **Round 62.** From the round's segments and the eight working words' bits, the two
 reductions give SHA-256's `e'` and `a'`: the `e'` sum is `d + h + Σ₁(e) + Ch(e,f,g) +
 K[62] + W[62]raw` reduced by `reduce::<36>`, the `a'` sum is `e' + 2³² − d + Σ₀(a) +

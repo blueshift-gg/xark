@@ -52,9 +52,6 @@ theorem mE2_0 : growAt 9814 =
     ⟨⟨0, [((1 : F), 16747)]⟩, ⟨1, [((-1 : F), 36269)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_0 : growAt 9815 =
-    ⟨⟨0, [((1 : F), 36268)]⟩, ⟨1, [((-1 : F), 36269)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_1 : growAt 9816 =
@@ -65,9 +62,6 @@ theorem mE2_1 : growAt 9817 =
     ⟨⟨0, [((1 : F), 17147)]⟩, ⟨1, [((-1 : F), 36273)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_1 : growAt 9818 =
-    ⟨⟨0, [((1 : F), 36272)]⟩, ⟨1, [((-1 : F), 36273)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_2 : growAt 9820 =
@@ -78,9 +72,6 @@ theorem mE2_2 : growAt 9821 =
     ⟨⟨0, [((1 : F), 17547)]⟩, ⟨1, [((-1 : F), 36278)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_2 : growAt 9822 =
-    ⟨⟨0, [((1 : F), 36277)]⟩, ⟨1, [((-1 : F), 36278)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_3 : growAt 9824 =
@@ -91,9 +82,6 @@ theorem mE2_3 : growAt 9825 =
     ⟨⟨0, [((1 : F), 17947)]⟩, ⟨1, [((-1 : F), 36283)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_3 : growAt 9826 =
-    ⟨⟨0, [((1 : F), 36282)]⟩, ⟨1, [((-1 : F), 36283)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_4 : growAt 9828 =
@@ -104,9 +92,6 @@ theorem mE2_4 : growAt 9829 =
     ⟨⟨0, [((1 : F), 18347)]⟩, ⟨1, [((-1 : F), 36288)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_4 : growAt 9830 =
-    ⟨⟨0, [((1 : F), 36287)]⟩, ⟨1, [((-1 : F), 36288)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_5 : growAt 9832 =
@@ -117,9 +102,6 @@ theorem mE2_5 : growAt 9833 =
     ⟨⟨0, [((1 : F), 18747)]⟩, ⟨1, [((-1 : F), 36293)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_5 : growAt 9834 =
-    ⟨⟨0, [((1 : F), 36292)]⟩, ⟨1, [((-1 : F), 36293)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_6 : growAt 9836 =
@@ -130,9 +112,6 @@ theorem mE2_6 : growAt 9837 =
     ⟨⟨0, [((1 : F), 19147)]⟩, ⟨1, [((-1 : F), 36298)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_6 : growAt 9838 =
-    ⟨⟨0, [((1 : F), 36297)]⟩, ⟨1, [((-1 : F), 36298)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_7 : growAt 9840 =
@@ -143,9 +122,6 @@ theorem mE2_7 : growAt 9841 =
     ⟨⟨0, [((1 : F), 19547)]⟩, ⟨1, [((-1 : F), 36303)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_7 : growAt 9842 =
-    ⟨⟨0, [((1 : F), 36302)]⟩, ⟨1, [((-1 : F), 36303)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_8 : growAt 9844 =
@@ -156,9 +132,6 @@ theorem mE2_8 : growAt 9845 =
     ⟨⟨0, [((1 : F), 19947)]⟩, ⟨1, [((-1 : F), 36308)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_8 : growAt 9846 =
-    ⟨⟨0, [((1 : F), 36307)]⟩, ⟨1, [((-1 : F), 36308)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_9 : growAt 9848 =
@@ -169,9 +142,6 @@ theorem mE2_9 : growAt 9849 =
     ⟨⟨0, [((1 : F), 20347)]⟩, ⟨1, [((-1 : F), 36313)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_9 : growAt 9850 =
-    ⟨⟨0, [((1 : F), 36312)]⟩, ⟨1, [((-1 : F), 36313)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_10 : growAt 9852 =
@@ -182,9 +152,6 @@ theorem mE2_10 : growAt 9853 =
     ⟨⟨0, [((1 : F), 20747)]⟩, ⟨1, [((-1 : F), 36318)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_10 : growAt 9854 =
-    ⟨⟨0, [((1 : F), 36317)]⟩, ⟨1, [((-1 : F), 36318)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_11 : growAt 9856 =
@@ -195,9 +162,6 @@ theorem mE2_11 : growAt 9857 =
     ⟨⟨0, [((1 : F), 21147)]⟩, ⟨1, [((-1 : F), 36323)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_11 : growAt 9858 =
-    ⟨⟨0, [((1 : F), 36322)]⟩, ⟨1, [((-1 : F), 36323)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_12 : growAt 9860 =
@@ -208,9 +172,6 @@ theorem mE2_12 : growAt 9861 =
     ⟨⟨0, [((1 : F), 21547)]⟩, ⟨1, [((-1 : F), 36328)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_12 : growAt 9862 =
-    ⟨⟨0, [((1 : F), 36327)]⟩, ⟨1, [((-1 : F), 36328)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_13 : growAt 9864 =
@@ -221,9 +182,6 @@ theorem mE2_13 : growAt 9865 =
     ⟨⟨0, [((1 : F), 21947)]⟩, ⟨1, [((-1 : F), 36333)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_13 : growAt 9866 =
-    ⟨⟨0, [((1 : F), 36332)]⟩, ⟨1, [((-1 : F), 36333)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_14 : growAt 9868 =
@@ -234,9 +192,6 @@ theorem mE2_14 : growAt 9869 =
     ⟨⟨0, [((1 : F), 22347)]⟩, ⟨1, [((-1 : F), 36338)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_14 : growAt 9870 =
-    ⟨⟨0, [((1 : F), 36337)]⟩, ⟨1, [((-1 : F), 36338)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_15 : growAt 9872 =
@@ -247,9 +202,6 @@ theorem mE2_15 : growAt 9873 =
     ⟨⟨0, [((1 : F), 22747)]⟩, ⟨1, [((-1 : F), 36343)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_15 : growAt 9874 =
-    ⟨⟨0, [((1 : F), 36342)]⟩, ⟨1, [((-1 : F), 36343)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_16 : growAt 9876 =
@@ -260,9 +212,6 @@ theorem mE2_16 : growAt 9877 =
     ⟨⟨0, [((1 : F), 23147)]⟩, ⟨1, [((-1 : F), 36348)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_16 : growAt 9878 =
-    ⟨⟨0, [((1 : F), 36347)]⟩, ⟨1, [((-1 : F), 36348)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_17 : growAt 9880 =
@@ -273,9 +222,6 @@ theorem mE2_17 : growAt 9881 =
     ⟨⟨0, [((1 : F), 23547)]⟩, ⟨1, [((-1 : F), 36353)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_17 : growAt 9882 =
-    ⟨⟨0, [((1 : F), 36352)]⟩, ⟨1, [((-1 : F), 36353)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_18 : growAt 9884 =
@@ -286,9 +232,6 @@ theorem mE2_18 : growAt 9885 =
     ⟨⟨0, [((1 : F), 23947)]⟩, ⟨1, [((-1 : F), 36358)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_18 : growAt 9886 =
-    ⟨⟨0, [((1 : F), 36357)]⟩, ⟨1, [((-1 : F), 36358)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_19 : growAt 9888 =
@@ -299,9 +242,6 @@ theorem mE2_19 : growAt 9889 =
     ⟨⟨0, [((1 : F), 24347)]⟩, ⟨1, [((-1 : F), 36363)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_19 : growAt 9890 =
-    ⟨⟨0, [((1 : F), 36362)]⟩, ⟨1, [((-1 : F), 36363)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_20 : growAt 9892 =
@@ -312,9 +252,6 @@ theorem mE2_20 : growAt 9893 =
     ⟨⟨0, [((1 : F), 24747)]⟩, ⟨1, [((-1 : F), 36368)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_20 : growAt 9894 =
-    ⟨⟨0, [((1 : F), 36367)]⟩, ⟨1, [((-1 : F), 36368)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_21 : growAt 9896 =
@@ -325,9 +262,6 @@ theorem mE2_21 : growAt 9897 =
     ⟨⟨0, [((1 : F), 25147)]⟩, ⟨1, [((-1 : F), 36373)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_21 : growAt 9898 =
-    ⟨⟨0, [((1 : F), 36372)]⟩, ⟨1, [((-1 : F), 36373)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_22 : growAt 9900 =
@@ -338,9 +272,6 @@ theorem mE2_22 : growAt 9901 =
     ⟨⟨0, [((1 : F), 25547)]⟩, ⟨1, [((-1 : F), 36378)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_22 : growAt 9902 =
-    ⟨⟨0, [((1 : F), 36377)]⟩, ⟨1, [((-1 : F), 36378)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_23 : growAt 9904 =
@@ -351,9 +282,6 @@ theorem mE2_23 : growAt 9905 =
     ⟨⟨0, [((1 : F), 25947)]⟩, ⟨1, [((-1 : F), 36383)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_23 : growAt 9906 =
-    ⟨⟨0, [((1 : F), 36382)]⟩, ⟨1, [((-1 : F), 36383)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mE1_24 : growAt 9908 =
@@ -364,9 +292,6 @@ theorem mE2_24 : growAt 9909 =
     ⟨⟨0, [((1 : F), 26347)]⟩, ⟨1, [((-1 : F), 36388)]⟩, ⟨0, []⟩⟩ := by
   decide +kernel
 
-theorem mE3_24 : growAt 9910 =
-    ⟨⟨0, [((1 : F), 36387)]⟩, ⟨1, [((-1 : F), 36388)]⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 
 theorem mP_0 : growAt 9819 =

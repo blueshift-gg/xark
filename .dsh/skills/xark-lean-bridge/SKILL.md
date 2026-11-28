@@ -61,7 +61,7 @@ bind/canonical layer (`sat_bind_iff`, `canonRow`, `sat_bind_canon`); its dead `t
 remaining work on this experiment is out of scope: a second message length, NIST vector
 sets, and the public docs-site labelling.
 
-Measured at the review-response head: `lake build` 3,424 jobs, AxiomCheck 5,660 theorems
+Measured at the head that removed the unused lemmas: `lake build` 3,424 jobs, AxiomCheck 5,232 theorems
 (standard axioms only), `lean-export --check` 72/72, `--coverage` exit 0, `digests --check`
 78/78, `CircuitHash` `Rsa2048 860142cc…`, `Rsa2048Words 1758a6b6…`,
 `Rsa2048Sha256 6cd91498…`.

@@ -616,12 +616,3 @@ theorem xW_eq_schedVal (t : ℕ) (ht : t < 62) (σ : ℕ → F)
           ih (t - 16) (by omega) (by omega)]
       exact (schedVal_step (xws σ) hge (by omega) (xws_length σ)).symm
 
-/-- The bridge with the padded block written out: `xws` is exactly the block word list
-`Xark.Sha256Spec.blockVals` of the message's FIPS 180-4 padded block. -/
-theorem xW_eq_schedVal' (t : ℕ) (ht : t < 62) (σ : ℕ → F)
-    (h : Sat Rsa2048Sha256.circuit σ) :
-    xW σ t = Xark.Sha256Spec.schedVal
-      (Xark.Sha256Spec.blockVals
-        (Xark.Sha256Spec.padBlock (Xark.Sha256Spec.bytesBits (xmsg σ))
-          (xmsg_bits_length σ))) t :=
-  xW_eq_schedVal t ht σ h

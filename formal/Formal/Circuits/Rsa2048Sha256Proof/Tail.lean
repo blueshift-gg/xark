@@ -22,11 +22,11 @@ the modulus's and the signature's conversion blocks), s11203..s11250 the sixteen
 (`range_check_q`, `range_check_r`, `grouped_columns_square`) triples, and s11253 the
 terminal `grouped_columns` call.
 
-This file is the first slice of the words proof (`Words.lean`, `WordsCong.lean`,
-`WordsQR.lean`) ported to that circuit: the segment plumbing, the input readers' limb
-bounds, the converted limb and carry variables the glue allocates, and the first square's
-`a`/`m` (signature/modulus) plug values. The q/r contracts, the `convert_wide` identity
-and the 25×82 chain build on these.
+This file is the segment plumbing the composition reads: the segment accessors, the
+input readers' 17×121 limb lists and conversion arrays, the window facts that pull them
+out of the call plugs (`xpn_m_eq`, `xpn_in_eq`, …), and the converted-limb value
+functions. `Transport.lean` proves the circuit's whole tail is the words circuit's, and
+`XConvert.lean` ties the chain's `n`/`sig` to the public input through these.
 -/
 
 namespace Xark.Circuits.Rsa2048Sha256Proof
@@ -81,19 +81,7 @@ theorem xrcl_call_bound (σ : ℕ → F) (n : ℕ) (c : Call)
   rw [xrcl_ins_getD (c.lift σ) hj] at hb
   exact hb
 
-/-- The modulus's 17 limbs, as the input reader (`s0`) reads them. -/
-theorem xn_limb_bound (σ : ℕ → F) (h : Sat Rsa2048Sha256.circuit σ) {j : ℕ} (hj : j < 17) :
-    pn (xcallAt 0) σ j < 2 ^ 121 := by
-  refine xrcl_call_bound σ 0 (xcallAt 0) h ?_ (by decide) ?_ hj
-  · rfl
-  · rfl
 
-/-- The signature's 17 limbs, as the input reader (`s1`) reads them. -/
-theorem xsig_limb_bound (σ : ℕ → F) (h : Sat Rsa2048Sha256.circuit σ) {j : ℕ} (hj : j < 17) :
-    pn (xcallAt 1) σ j < 2 ^ 121 := by
-  refine xrcl_call_bound σ 1 (xcallAt 1) h ?_ (by decide) ?_ hj
-  · rfl
-  · rfl
 
 /-! ### The limb variables, from the export -/
 
@@ -223,20 +211,7 @@ def xglue : List ZRow :=
   | .glue rows => rows
   | _ => []
 
-/-- The modulus block's first conversion row (glue row 256),
-`in₀ - 2^82·carry₀ - limb₀ = 0`, pins the carry and limb lists against the export. -/
-theorem xglue_n_first :
-    xglue.getD 256 ⟨LC.cst 0, LC.cst 0, LC.cst 0⟩ =
-      ⟨⟨0, [((1 : ℤ), xnIn.getD 0 0), ((-(2 : ℤ) ^ 82), xnCarry.getD 0 0),
-            ((-1 : ℤ), xnLimb.getD 0 0)]⟩, ⟨1, []⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
-/-- The signature block's first conversion row (glue row 5162), the same shape. -/
-theorem xglue_s_first :
-    xglue.getD 5162 ⟨LC.cst 0, LC.cst 0, LC.cst 0⟩ =
-      ⟨⟨0, [((1 : ℤ), xsIn.getD 0 0), ((-(2 : ℤ) ^ 82), xsCarry.getD 0 0),
-            ((-1 : ℤ), xsLimb.getD 0 0)]⟩, ⟨1, []⟩, ⟨0, []⟩⟩ := by
-  decide +kernel
 
 /-! ### The first square's plug values -/
 
@@ -286,30 +261,10 @@ def xnLimb_val (σ : ℕ → F) (j : ℕ) : ℤ := ((σ (xnLimb.getD j 0)).val :
 /-- The signature's converted limb `j`, read as an integer (the words proof's `yS`). -/
 def xsLimb_val (σ : ℕ → F) (j : ℕ) : ℤ := ((σ (xsLimb.getD j 0)).val : ℤ)
 
-/-- The square's `m` plug value as the integer `xnLimb_val`. -/
-theorem xpv_m_eq (σ : ℕ → F) {i : ℕ} (hi : i < 25) :
-    pv (xcallAt 11205) σ (25 + i) = xnLimb_val σ i := by
-  rw [pv, show ((xcallAt 11205).lift σ (.plug (25 + i))).val = (σ (xnLimb.getD i 0)).val
-    from xpn_m_eq σ hi]
-  rfl
 
-/-- The square's `a` plug value as the integer `xsLimb_val`. -/
-theorem xpv_s_eq (σ : ℕ → F) {i : ℕ} (hi : i < 25) :
-    pv (xcallAt 11205) σ i = xsLimb_val σ i := by
-  rw [pv, show ((xcallAt 11205).lift σ (.plug i)).val = (σ (xsLimb.getD i 0)).val
-    from xpn_s_eq σ hi]
-  rfl
 
 /-! ### The first square's q/r readers -/
 
-/-- The `range_check_q` call at `s11203` carries exactly the square's third quarter: the
-square's `q` array is its plugs `50..74`. -/
-theorem xq_eq : (xcallAt 11203).plugs = ((xcallAt 11205).plugs.drop 50).take 25 := by
-  decide +kernel
 
-/-- The `range_check_r` call at `s11204` carries the square's fourth quarter: its `r`
-array is the plugs `75..99`. -/
-theorem xr_eq : (xcallAt 11204).plugs = ((xcallAt 11205).plugs.drop 75).take 25 := by
-  decide +kernel
 
 end Xark.Circuits.Rsa2048Sha256Proof

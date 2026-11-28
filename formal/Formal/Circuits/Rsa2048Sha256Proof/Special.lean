@@ -349,25 +349,6 @@ theorem spOne_val : (1 : F).val = 1 := by
     norm_num at this
     omega)
 
-/-- A constant word's value is the word itself (its low 32 bits). -/
-theorem spSrc_val_konst (w : ℕ) (σ : ℕ → F) : Src.val (.konst w) σ = w % 2 ^ 32 := by
-  have hbit : ∀ i,
-      ((if w.testBit i then 1 else 0 : ℕ) : F).val = (if w.testBit i then 1 else 0) := by
-    intro i
-    split
-    · simpa using spOne_val
-    · simp
-  simp only [Src.val, Src.bit]
-  rw [Finset.sum_congr rfl (fun i _ => by rw [hbit i])]
-  have h1 : ∑ i ∈ Finset.range 32, (if w.testBit i then 1 else 0) * 2 ^ i
-      = ∑ i ∈ Finset.range 32, (if (w % 2 ^ 32).testBit i then 1 else 0) * 2 ^ i := by
-    refine Finset.sum_congr rfl fun i hi => ?_
-    rw [Nat.testBit_mod_two_pow]
-    simp [Finset.mem_range.mp hi]
-  have h3 : ∑ i ∈ Finset.range 32, (if (w % 2 ^ 32).testBit i then 1 else 0) * 2 ^ i
-      = w % 2 ^ 32 :=
-    Xark.Sha256Spec.sum_range_testBit_word (w % 2 ^ 32) 32 (Nat.mod_lt _ (by norm_num))
-  exact h1.trans h3
 
 /-- A word source's value is below `2³²`. -/
 theorem spSrc_val_lt (s : Src) (σ : ℕ → F) (h : ∀ i < 32, IsBit (s.bit σ i)) :
@@ -882,8 +863,6 @@ theorem spCh_terms_cast (start gbase : ℕ) (we wf : ℕ → ZLC) (We Wf Wg : �
   simp only [Nat.one_mul]
   exact spCh_sum start gbase we wf We Wf Wg σ hinsE hinsF hinsG hvalE hvalF hvalG hsat
 
-/-- A constant's cast. -/
-theorem spCast (c : ℕ) : ((c : ℤ) : F) = ((c : ℕ) : F) := by norm_cast
 
 /-! ## Plug values -/
 
@@ -901,21 +880,7 @@ theorem spPlug_val (c : ℕ) (l : List (ℤ × ℕ)) (σ : ℕ → F)
     rw [Nat.cast_add (R := F) c (spTermsVal l σ).val]
   rw [h1, h2, ZMod.val_natCast Xark.r, Nat.mod_eq_of_lt h]
 
-/-- The `e'` plug's value in round 0: the constant plus `W[0]`'s four padded bytes. -/
-theorem spR0E_plug (σ : ℕ → F) :
-    (ZLC.toF (⟨(spR0EConst : ℤ), (wPlugLC 0).terms⟩ : ZLC)).eval σ
-      = ((spR0EConst : ℕ) : F) + ((xW σ 0 : ℕ) : F) := by
-  have hc : (wPlugLC 0).const = 0 := by decide
-  have hx : ((xW σ 0 : ℕ) : F) = (ZLC.toF (wPlugLC 0)).eval σ :=
-    ZMod.natCast_zmod_val _
-  rw [spPlug_eval, hx, zlc_eval_eq, hc]
-  simp only [Int.cast_zero, zero_add, spTermsVal]
 
-/-- The `a'` plug's value in round 0: the constant plus `e'₀`'s bits. -/
-theorem spR0A_plug (σ : ℕ → F) :
-    (ZLC.toF (⟨(spR0AConst : ℤ), spBitTerms (eBaseOf 0) 1⟩ : ZLC)).eval σ
-      = ((spR0AConst : ℕ) : F) + ((Src.val (.var (eBaseOf 0)) σ : ℕ) : F) := by
-  rw [spPlug_eval, spVar_terms_cast]
 
 /-! ## The reduce calls' output bits -/
 

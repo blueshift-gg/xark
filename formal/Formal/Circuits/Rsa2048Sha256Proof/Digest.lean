@@ -91,8 +91,6 @@ theorem stateLanes_getD (hv : List ℕ) (st : Xark.Sha256Spec.State) (w : ℕ) (
       = Xark.Sha256Spec.add32n (hv.getD w 0) (stateWord st w) := by
   interval_cases w <;> rfl
 
-/-- The IV word `w` is `H0`'s entry `w`. -/
-theorem ivWord_eq_getD (w : ℕ) : ivWord w = Xark.Sha256Spec.H0.getD w 0 := rfl
 
 /-! ## Round 63's `T1` in the feed-forward's form
 

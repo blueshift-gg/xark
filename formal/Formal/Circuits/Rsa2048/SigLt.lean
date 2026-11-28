@@ -198,602 +198,182 @@ theorem hout_24 :
           (smulLC W (borrow 25)) := by
   decide +kernel
 
-theorem hprod_0 :
-    (rowAt (4 * 0 + 7)).a = borrow 1 ∧
-    (rowAt (4 * 0 + 7)).b = bLC 1 ∧
-    (rowAt (4 * 0 + 7)).c = borrow 2 := by
-  decide +kernel
 
-theorem hprod_1 :
-    (rowAt (4 * 1 + 7)).a = borrow 2 ∧
-    (rowAt (4 * 1 + 7)).b = bLC 2 ∧
-    (rowAt (4 * 1 + 7)).c = borrow 3 := by
-  decide +kernel
 
-theorem hprod_2 :
-    (rowAt (4 * 2 + 7)).a = borrow 3 ∧
-    (rowAt (4 * 2 + 7)).b = bLC 3 ∧
-    (rowAt (4 * 2 + 7)).c = borrow 4 := by
-  decide +kernel
 
-theorem hprod_3 :
-    (rowAt (4 * 3 + 7)).a = borrow 4 ∧
-    (rowAt (4 * 3 + 7)).b = bLC 4 ∧
-    (rowAt (4 * 3 + 7)).c = borrow 5 := by
-  decide +kernel
 
-theorem hprod_4 :
-    (rowAt (4 * 4 + 7)).a = borrow 5 ∧
-    (rowAt (4 * 4 + 7)).b = bLC 5 ∧
-    (rowAt (4 * 4 + 7)).c = borrow 6 := by
-  decide +kernel
 
-theorem hprod_5 :
-    (rowAt (4 * 5 + 7)).a = borrow 6 ∧
-    (rowAt (4 * 5 + 7)).b = bLC 6 ∧
-    (rowAt (4 * 5 + 7)).c = borrow 7 := by
-  decide +kernel
 
-theorem hprod_6 :
-    (rowAt (4 * 6 + 7)).a = borrow 7 ∧
-    (rowAt (4 * 6 + 7)).b = bLC 7 ∧
-    (rowAt (4 * 6 + 7)).c = borrow 8 := by
-  decide +kernel
 
-theorem hprod_7 :
-    (rowAt (4 * 7 + 7)).a = borrow 8 ∧
-    (rowAt (4 * 7 + 7)).b = bLC 8 ∧
-    (rowAt (4 * 7 + 7)).c = borrow 9 := by
-  decide +kernel
 
-theorem hprod_8 :
-    (rowAt (4 * 8 + 7)).a = borrow 9 ∧
-    (rowAt (4 * 8 + 7)).b = bLC 9 ∧
-    (rowAt (4 * 8 + 7)).c = borrow 10 := by
-  decide +kernel
 
-theorem hprod_9 :
-    (rowAt (4 * 9 + 7)).a = borrow 10 ∧
-    (rowAt (4 * 9 + 7)).b = bLC 10 ∧
-    (rowAt (4 * 9 + 7)).c = borrow 11 := by
-  decide +kernel
 
-theorem hprod_10 :
-    (rowAt (4 * 10 + 7)).a = borrow 11 ∧
-    (rowAt (4 * 10 + 7)).b = bLC 11 ∧
-    (rowAt (4 * 10 + 7)).c = borrow 12 := by
-  decide +kernel
 
-theorem hprod_11 :
-    (rowAt (4 * 11 + 7)).a = borrow 12 ∧
-    (rowAt (4 * 11 + 7)).b = bLC 12 ∧
-    (rowAt (4 * 11 + 7)).c = borrow 13 := by
-  decide +kernel
 
-theorem hprod_12 :
-    (rowAt (4 * 12 + 7)).a = borrow 13 ∧
-    (rowAt (4 * 12 + 7)).b = bLC 13 ∧
-    (rowAt (4 * 12 + 7)).c = borrow 14 := by
-  decide +kernel
 
-theorem hprod_13 :
-    (rowAt (4 * 13 + 7)).a = borrow 14 ∧
-    (rowAt (4 * 13 + 7)).b = bLC 14 ∧
-    (rowAt (4 * 13 + 7)).c = borrow 15 := by
-  decide +kernel
 
-theorem hprod_14 :
-    (rowAt (4 * 14 + 7)).a = borrow 15 ∧
-    (rowAt (4 * 14 + 7)).b = bLC 15 ∧
-    (rowAt (4 * 14 + 7)).c = borrow 16 := by
-  decide +kernel
 
-theorem hprod_15 :
-    (rowAt (4 * 15 + 7)).a = borrow 16 ∧
-    (rowAt (4 * 15 + 7)).b = bLC 16 ∧
-    (rowAt (4 * 15 + 7)).c = borrow 17 := by
-  decide +kernel
 
-theorem hprod_16 :
-    (rowAt (4 * 16 + 7)).a = borrow 17 ∧
-    (rowAt (4 * 16 + 7)).b = bLC 17 ∧
-    (rowAt (4 * 16 + 7)).c = borrow 18 := by
-  decide +kernel
 
-theorem hprod_17 :
-    (rowAt (4 * 17 + 7)).a = borrow 18 ∧
-    (rowAt (4 * 17 + 7)).b = bLC 18 ∧
-    (rowAt (4 * 17 + 7)).c = borrow 19 := by
-  decide +kernel
 
-theorem hprod_18 :
-    (rowAt (4 * 18 + 7)).a = borrow 19 ∧
-    (rowAt (4 * 18 + 7)).b = bLC 19 ∧
-    (rowAt (4 * 18 + 7)).c = borrow 20 := by
-  decide +kernel
 
-theorem hprod_19 :
-    (rowAt (4 * 19 + 7)).a = borrow 20 ∧
-    (rowAt (4 * 19 + 7)).b = bLC 20 ∧
-    (rowAt (4 * 19 + 7)).c = borrow 21 := by
-  decide +kernel
 
-theorem hprod_20 :
-    (rowAt (4 * 20 + 7)).a = borrow 21 ∧
-    (rowAt (4 * 20 + 7)).b = bLC 21 ∧
-    (rowAt (4 * 20 + 7)).c = borrow 22 := by
-  decide +kernel
 
-theorem hprod_21 :
-    (rowAt (4 * 21 + 7)).a = borrow 22 ∧
-    (rowAt (4 * 21 + 7)).b = bLC 22 ∧
-    (rowAt (4 * 21 + 7)).c = borrow 23 := by
-  decide +kernel
 
-theorem hprod_22 :
-    (rowAt (4 * 22 + 7)).a = borrow 23 ∧
-    (rowAt (4 * 22 + 7)).b = bLC 23 ∧
-    (rowAt (4 * 22 + 7)).c = borrow 24 := by
-  decide +kernel
 
-theorem hprod_23 :
-    (rowAt (4 * 23 + 7)).a = borrow 24 ∧
-    (rowAt (4 * 23 + 7)).b = bLC 24 ∧
-    (rowAt (4 * 23 + 7)).c = borrow 25 := by
-  decide +kernel
 
 theorem htop : (rowAt 100).a = borrow 25 := by
   decide +kernel
 
-theorem hNa_0 : (rowAt 1).a = (callAt 548).plugs.getD (25 + 0) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_0 : (rowAt 1).b = (⟨0, [(1, 4352)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_0 : (rowAt 1).c = (⟨0, [(1, zvar 0)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_0 : (rowAt 2).b = bLC 0 := by
-  decide +kernel
 
-theorem hNd_0 : (rowAt 3).a = (⟨0, [(1, 4352)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_0 : (rowAt 3).b = bLC 0 := by
-  decide +kernel
 
-theorem hNa_1 : (rowAt 4).a = (callAt 548).plugs.getD (25 + 1) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_1 : (rowAt 4).b = (⟨0, [(1, 4356)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_1 : (rowAt 4).c = (⟨0, [(1, zvar 1)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_1 : (rowAt 5).b = bLC 1 := by
-  decide +kernel
 
-theorem hNd_1 : (rowAt 6).a = (⟨0, [(1, 4356)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_1 : (rowAt 6).b = bLC 1 := by
-  decide +kernel
 
-theorem hNa_2 : (rowAt 8).a = (callAt 548).plugs.getD (25 + 2) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_2 : (rowAt 8).b = (⟨0, [(1, 4361)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_2 : (rowAt 8).c = (⟨0, [(1, zvar 2)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_2 : (rowAt 9).b = bLC 2 := by
-  decide +kernel
 
-theorem hNd_2 : (rowAt 10).a = (⟨0, [(1, 4361)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_2 : (rowAt 10).b = bLC 2 := by
-  decide +kernel
 
-theorem hNa_3 : (rowAt 12).a = (callAt 548).plugs.getD (25 + 3) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_3 : (rowAt 12).b = (⟨0, [(1, 4366)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_3 : (rowAt 12).c = (⟨0, [(1, zvar 3)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_3 : (rowAt 13).b = bLC 3 := by
-  decide +kernel
 
-theorem hNd_3 : (rowAt 14).a = (⟨0, [(1, 4366)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_3 : (rowAt 14).b = bLC 3 := by
-  decide +kernel
 
-theorem hNa_4 : (rowAt 16).a = (callAt 548).plugs.getD (25 + 4) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_4 : (rowAt 16).b = (⟨0, [(1, 4371)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_4 : (rowAt 16).c = (⟨0, [(1, zvar 4)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_4 : (rowAt 17).b = bLC 4 := by
-  decide +kernel
 
-theorem hNd_4 : (rowAt 18).a = (⟨0, [(1, 4371)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_4 : (rowAt 18).b = bLC 4 := by
-  decide +kernel
 
-theorem hNa_5 : (rowAt 20).a = (callAt 548).plugs.getD (25 + 5) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_5 : (rowAt 20).b = (⟨0, [(1, 4376)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_5 : (rowAt 20).c = (⟨0, [(1, zvar 5)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_5 : (rowAt 21).b = bLC 5 := by
-  decide +kernel
 
-theorem hNd_5 : (rowAt 22).a = (⟨0, [(1, 4376)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_5 : (rowAt 22).b = bLC 5 := by
-  decide +kernel
 
-theorem hNa_6 : (rowAt 24).a = (callAt 548).plugs.getD (25 + 6) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_6 : (rowAt 24).b = (⟨0, [(1, 4381)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_6 : (rowAt 24).c = (⟨0, [(1, zvar 6)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_6 : (rowAt 25).b = bLC 6 := by
-  decide +kernel
 
-theorem hNd_6 : (rowAt 26).a = (⟨0, [(1, 4381)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_6 : (rowAt 26).b = bLC 6 := by
-  decide +kernel
 
-theorem hNa_7 : (rowAt 28).a = (callAt 548).plugs.getD (25 + 7) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_7 : (rowAt 28).b = (⟨0, [(1, 4386)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_7 : (rowAt 28).c = (⟨0, [(1, zvar 7)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_7 : (rowAt 29).b = bLC 7 := by
-  decide +kernel
 
-theorem hNd_7 : (rowAt 30).a = (⟨0, [(1, 4386)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_7 : (rowAt 30).b = bLC 7 := by
-  decide +kernel
 
-theorem hNa_8 : (rowAt 32).a = (callAt 548).plugs.getD (25 + 8) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_8 : (rowAt 32).b = (⟨0, [(1, 4391)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_8 : (rowAt 32).c = (⟨0, [(1, zvar 8)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_8 : (rowAt 33).b = bLC 8 := by
-  decide +kernel
 
-theorem hNd_8 : (rowAt 34).a = (⟨0, [(1, 4391)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_8 : (rowAt 34).b = bLC 8 := by
-  decide +kernel
 
-theorem hNa_9 : (rowAt 36).a = (callAt 548).plugs.getD (25 + 9) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_9 : (rowAt 36).b = (⟨0, [(1, 4396)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_9 : (rowAt 36).c = (⟨0, [(1, zvar 9)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_9 : (rowAt 37).b = bLC 9 := by
-  decide +kernel
 
-theorem hNd_9 : (rowAt 38).a = (⟨0, [(1, 4396)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_9 : (rowAt 38).b = bLC 9 := by
-  decide +kernel
 
-theorem hNa_10 : (rowAt 40).a = (callAt 548).plugs.getD (25 + 10) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_10 : (rowAt 40).b = (⟨0, [(1, 4401)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_10 : (rowAt 40).c = (⟨0, [(1, zvar 10)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_10 : (rowAt 41).b = bLC 10 := by
-  decide +kernel
 
-theorem hNd_10 : (rowAt 42).a = (⟨0, [(1, 4401)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_10 : (rowAt 42).b = bLC 10 := by
-  decide +kernel
 
-theorem hNa_11 : (rowAt 44).a = (callAt 548).plugs.getD (25 + 11) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_11 : (rowAt 44).b = (⟨0, [(1, 4406)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_11 : (rowAt 44).c = (⟨0, [(1, zvar 11)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_11 : (rowAt 45).b = bLC 11 := by
-  decide +kernel
 
-theorem hNd_11 : (rowAt 46).a = (⟨0, [(1, 4406)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_11 : (rowAt 46).b = bLC 11 := by
-  decide +kernel
 
-theorem hNa_12 : (rowAt 48).a = (callAt 548).plugs.getD (25 + 12) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_12 : (rowAt 48).b = (⟨0, [(1, 4411)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_12 : (rowAt 48).c = (⟨0, [(1, zvar 12)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_12 : (rowAt 49).b = bLC 12 := by
-  decide +kernel
 
-theorem hNd_12 : (rowAt 50).a = (⟨0, [(1, 4411)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_12 : (rowAt 50).b = bLC 12 := by
-  decide +kernel
 
-theorem hNa_13 : (rowAt 52).a = (callAt 548).plugs.getD (25 + 13) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_13 : (rowAt 52).b = (⟨0, [(1, 4416)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_13 : (rowAt 52).c = (⟨0, [(1, zvar 13)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_13 : (rowAt 53).b = bLC 13 := by
-  decide +kernel
 
-theorem hNd_13 : (rowAt 54).a = (⟨0, [(1, 4416)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_13 : (rowAt 54).b = bLC 13 := by
-  decide +kernel
 
-theorem hNa_14 : (rowAt 56).a = (callAt 548).plugs.getD (25 + 14) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_14 : (rowAt 56).b = (⟨0, [(1, 4421)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_14 : (rowAt 56).c = (⟨0, [(1, zvar 14)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_14 : (rowAt 57).b = bLC 14 := by
-  decide +kernel
 
-theorem hNd_14 : (rowAt 58).a = (⟨0, [(1, 4421)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_14 : (rowAt 58).b = bLC 14 := by
-  decide +kernel
 
-theorem hNa_15 : (rowAt 60).a = (callAt 548).plugs.getD (25 + 15) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_15 : (rowAt 60).b = (⟨0, [(1, 4426)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_15 : (rowAt 60).c = (⟨0, [(1, zvar 15)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_15 : (rowAt 61).b = bLC 15 := by
-  decide +kernel
 
-theorem hNd_15 : (rowAt 62).a = (⟨0, [(1, 4426)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_15 : (rowAt 62).b = bLC 15 := by
-  decide +kernel
 
-theorem hNa_16 : (rowAt 64).a = (callAt 548).plugs.getD (25 + 16) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_16 : (rowAt 64).b = (⟨0, [(1, 4431)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_16 : (rowAt 64).c = (⟨0, [(1, zvar 16)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_16 : (rowAt 65).b = bLC 16 := by
-  decide +kernel
 
-theorem hNd_16 : (rowAt 66).a = (⟨0, [(1, 4431)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_16 : (rowAt 66).b = bLC 16 := by
-  decide +kernel
 
-theorem hNa_17 : (rowAt 68).a = (callAt 548).plugs.getD (25 + 17) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_17 : (rowAt 68).b = (⟨0, [(1, 4436)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_17 : (rowAt 68).c = (⟨0, [(1, zvar 17)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_17 : (rowAt 69).b = bLC 17 := by
-  decide +kernel
 
-theorem hNd_17 : (rowAt 70).a = (⟨0, [(1, 4436)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_17 : (rowAt 70).b = bLC 17 := by
-  decide +kernel
 
-theorem hNa_18 : (rowAt 72).a = (callAt 548).plugs.getD (25 + 18) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_18 : (rowAt 72).b = (⟨0, [(1, 4441)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_18 : (rowAt 72).c = (⟨0, [(1, zvar 18)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_18 : (rowAt 73).b = bLC 18 := by
-  decide +kernel
 
-theorem hNd_18 : (rowAt 74).a = (⟨0, [(1, 4441)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_18 : (rowAt 74).b = bLC 18 := by
-  decide +kernel
 
-theorem hNa_19 : (rowAt 76).a = (callAt 548).plugs.getD (25 + 19) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_19 : (rowAt 76).b = (⟨0, [(1, 4446)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_19 : (rowAt 76).c = (⟨0, [(1, zvar 19)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_19 : (rowAt 77).b = bLC 19 := by
-  decide +kernel
 
-theorem hNd_19 : (rowAt 78).a = (⟨0, [(1, 4446)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_19 : (rowAt 78).b = bLC 19 := by
-  decide +kernel
 
-theorem hNa_20 : (rowAt 80).a = (callAt 548).plugs.getD (25 + 20) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_20 : (rowAt 80).b = (⟨0, [(1, 4451)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_20 : (rowAt 80).c = (⟨0, [(1, zvar 20)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_20 : (rowAt 81).b = bLC 20 := by
-  decide +kernel
 
-theorem hNd_20 : (rowAt 82).a = (⟨0, [(1, 4451)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_20 : (rowAt 82).b = bLC 20 := by
-  decide +kernel
 
-theorem hNa_21 : (rowAt 84).a = (callAt 548).plugs.getD (25 + 21) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_21 : (rowAt 84).b = (⟨0, [(1, 4456)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_21 : (rowAt 84).c = (⟨0, [(1, zvar 21)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_21 : (rowAt 85).b = bLC 21 := by
-  decide +kernel
 
-theorem hNd_21 : (rowAt 86).a = (⟨0, [(1, 4456)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_21 : (rowAt 86).b = bLC 21 := by
-  decide +kernel
 
-theorem hNa_22 : (rowAt 88).a = (callAt 548).plugs.getD (25 + 22) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_22 : (rowAt 88).b = (⟨0, [(1, 4461)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_22 : (rowAt 88).c = (⟨0, [(1, zvar 22)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_22 : (rowAt 89).b = bLC 22 := by
-  decide +kernel
 
-theorem hNd_22 : (rowAt 90).a = (⟨0, [(1, 4461)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_22 : (rowAt 90).b = bLC 22 := by
-  decide +kernel
 
-theorem hNa_23 : (rowAt 92).a = (callAt 548).plugs.getD (25 + 23) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_23 : (rowAt 92).b = (⟨0, [(1, 4466)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_23 : (rowAt 92).c = (⟨0, [(1, zvar 23)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_23 : (rowAt 93).b = bLC 23 := by
-  decide +kernel
 
-theorem hNd_23 : (rowAt 94).a = (⟨0, [(1, 4466)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_23 : (rowAt 94).b = bLC 23 := by
-  decide +kernel
 
-theorem hNa_24 : (rowAt 96).a = (callAt 548).plugs.getD (25 + 24) (LC.cst 0) := by
-  decide +kernel
 
-theorem hNb_24 : (rowAt 96).b = (⟨0, [(1, 4471)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNc_24 : (rowAt 96).c = (⟨0, [(1, zvar 24)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNb2_24 : (rowAt 97).b = bLC 24 := by
-  decide +kernel
 
-theorem hNd_24 : (rowAt 98).a = (⟨0, [(1, 4471)]⟩ : ZLC) := by
-  decide +kernel
 
-theorem hNe_24 : (rowAt 98).b = bLC 24 := by
-  decide +kernel
 
 theorem s544_sat (σ : ℕ → F) (h : Sat circuit σ) : Sat s544.rows σ := by
   have hs := segSat (σ := σ) h (n := 544) (by decide)
@@ -828,14 +408,6 @@ theorem E2_0 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[2]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_0 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 0 σ * (1 - zF 0 σ) = 0 := by
-  have hrow := rowSat σ h 3 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[3]).a = ZLC.toF (⟨0, [(1, 4352)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[3]).b = ZLC.toF (bLC 0) from by decide +kernel,
-      show (s544.rows[3]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_1 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 1 σ * wF 1 σ = zF 1 σ := by
@@ -855,14 +427,6 @@ theorem E2_1 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[5]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_1 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 1 σ * (1 - zF 1 σ) = 0 := by
-  have hrow := rowSat σ h 6 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[6]).a = ZLC.toF (⟨0, [(1, 4356)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[6]).b = ZLC.toF (bLC 1) from by decide +kernel,
-      show (s544.rows[6]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_2 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 2 σ * wF 2 σ = zF 2 σ := by
@@ -882,14 +446,6 @@ theorem E2_2 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[9]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_2 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 2 σ * (1 - zF 2 σ) = 0 := by
-  have hrow := rowSat σ h 10 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[10]).a = ZLC.toF (⟨0, [(1, 4361)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[10]).b = ZLC.toF (bLC 2) from by decide +kernel,
-      show (s544.rows[10]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_3 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 3 σ * wF 3 σ = zF 3 σ := by
@@ -909,14 +465,6 @@ theorem E2_3 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[13]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_3 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 3 σ * (1 - zF 3 σ) = 0 := by
-  have hrow := rowSat σ h 14 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[14]).a = ZLC.toF (⟨0, [(1, 4366)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[14]).b = ZLC.toF (bLC 3) from by decide +kernel,
-      show (s544.rows[14]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_4 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 4 σ * wF 4 σ = zF 4 σ := by
@@ -936,14 +484,6 @@ theorem E2_4 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[17]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_4 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 4 σ * (1 - zF 4 σ) = 0 := by
-  have hrow := rowSat σ h 18 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[18]).a = ZLC.toF (⟨0, [(1, 4371)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[18]).b = ZLC.toF (bLC 4) from by decide +kernel,
-      show (s544.rows[18]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_5 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 5 σ * wF 5 σ = zF 5 σ := by
@@ -963,14 +503,6 @@ theorem E2_5 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[21]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_5 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 5 σ * (1 - zF 5 σ) = 0 := by
-  have hrow := rowSat σ h 22 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[22]).a = ZLC.toF (⟨0, [(1, 4376)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[22]).b = ZLC.toF (bLC 5) from by decide +kernel,
-      show (s544.rows[22]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_6 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 6 σ * wF 6 σ = zF 6 σ := by
@@ -990,14 +522,6 @@ theorem E2_6 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[25]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_6 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 6 σ * (1 - zF 6 σ) = 0 := by
-  have hrow := rowSat σ h 26 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[26]).a = ZLC.toF (⟨0, [(1, 4381)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[26]).b = ZLC.toF (bLC 6) from by decide +kernel,
-      show (s544.rows[26]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_7 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 7 σ * wF 7 σ = zF 7 σ := by
@@ -1017,14 +541,6 @@ theorem E2_7 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[29]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_7 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 7 σ * (1 - zF 7 σ) = 0 := by
-  have hrow := rowSat σ h 30 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[30]).a = ZLC.toF (⟨0, [(1, 4386)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[30]).b = ZLC.toF (bLC 7) from by decide +kernel,
-      show (s544.rows[30]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_8 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 8 σ * wF 8 σ = zF 8 σ := by
@@ -1044,14 +560,6 @@ theorem E2_8 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[33]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_8 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 8 σ * (1 - zF 8 σ) = 0 := by
-  have hrow := rowSat σ h 34 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[34]).a = ZLC.toF (⟨0, [(1, 4391)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[34]).b = ZLC.toF (bLC 8) from by decide +kernel,
-      show (s544.rows[34]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_9 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 9 σ * wF 9 σ = zF 9 σ := by
@@ -1071,14 +579,6 @@ theorem E2_9 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[37]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_9 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 9 σ * (1 - zF 9 σ) = 0 := by
-  have hrow := rowSat σ h 38 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[38]).a = ZLC.toF (⟨0, [(1, 4396)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[38]).b = ZLC.toF (bLC 9) from by decide +kernel,
-      show (s544.rows[38]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_10 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 10 σ * wF 10 σ = zF 10 σ := by
@@ -1098,14 +598,6 @@ theorem E2_10 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[41]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_10 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 10 σ * (1 - zF 10 σ) = 0 := by
-  have hrow := rowSat σ h 42 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[42]).a = ZLC.toF (⟨0, [(1, 4401)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[42]).b = ZLC.toF (bLC 10) from by decide +kernel,
-      show (s544.rows[42]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_11 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 11 σ * wF 11 σ = zF 11 σ := by
@@ -1125,14 +617,6 @@ theorem E2_11 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[45]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_11 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 11 σ * (1 - zF 11 σ) = 0 := by
-  have hrow := rowSat σ h 46 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[46]).a = ZLC.toF (⟨0, [(1, 4406)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[46]).b = ZLC.toF (bLC 11) from by decide +kernel,
-      show (s544.rows[46]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_12 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 12 σ * wF 12 σ = zF 12 σ := by
@@ -1152,14 +636,6 @@ theorem E2_12 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[49]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_12 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 12 σ * (1 - zF 12 σ) = 0 := by
-  have hrow := rowSat σ h 50 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[50]).a = ZLC.toF (⟨0, [(1, 4411)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[50]).b = ZLC.toF (bLC 12) from by decide +kernel,
-      show (s544.rows[50]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_13 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 13 σ * wF 13 σ = zF 13 σ := by
@@ -1179,14 +655,6 @@ theorem E2_13 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[53]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_13 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 13 σ * (1 - zF 13 σ) = 0 := by
-  have hrow := rowSat σ h 54 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[54]).a = ZLC.toF (⟨0, [(1, 4416)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[54]).b = ZLC.toF (bLC 13) from by decide +kernel,
-      show (s544.rows[54]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_14 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 14 σ * wF 14 σ = zF 14 σ := by
@@ -1206,14 +674,6 @@ theorem E2_14 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[57]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_14 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 14 σ * (1 - zF 14 σ) = 0 := by
-  have hrow := rowSat σ h 58 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[58]).a = ZLC.toF (⟨0, [(1, 4421)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[58]).b = ZLC.toF (bLC 14) from by decide +kernel,
-      show (s544.rows[58]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_15 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 15 σ * wF 15 σ = zF 15 σ := by
@@ -1233,14 +693,6 @@ theorem E2_15 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[61]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_15 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 15 σ * (1 - zF 15 σ) = 0 := by
-  have hrow := rowSat σ h 62 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[62]).a = ZLC.toF (⟨0, [(1, 4426)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[62]).b = ZLC.toF (bLC 15) from by decide +kernel,
-      show (s544.rows[62]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_16 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 16 σ * wF 16 σ = zF 16 σ := by
@@ -1260,14 +712,6 @@ theorem E2_16 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[65]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_16 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 16 σ * (1 - zF 16 σ) = 0 := by
-  have hrow := rowSat σ h 66 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[66]).a = ZLC.toF (⟨0, [(1, 4431)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[66]).b = ZLC.toF (bLC 16) from by decide +kernel,
-      show (s544.rows[66]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_17 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 17 σ * wF 17 σ = zF 17 σ := by
@@ -1287,14 +731,6 @@ theorem E2_17 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[69]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_17 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 17 σ * (1 - zF 17 σ) = 0 := by
-  have hrow := rowSat σ h 70 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[70]).a = ZLC.toF (⟨0, [(1, 4436)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[70]).b = ZLC.toF (bLC 17) from by decide +kernel,
-      show (s544.rows[70]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_18 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 18 σ * wF 18 σ = zF 18 σ := by
@@ -1314,14 +750,6 @@ theorem E2_18 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[73]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_18 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 18 σ * (1 - zF 18 σ) = 0 := by
-  have hrow := rowSat σ h 74 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[74]).a = ZLC.toF (⟨0, [(1, 4441)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[74]).b = ZLC.toF (bLC 18) from by decide +kernel,
-      show (s544.rows[74]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_19 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 19 σ * wF 19 σ = zF 19 σ := by
@@ -1341,14 +769,6 @@ theorem E2_19 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[77]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_19 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 19 σ * (1 - zF 19 σ) = 0 := by
-  have hrow := rowSat σ h 78 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[78]).a = ZLC.toF (⟨0, [(1, 4446)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[78]).b = ZLC.toF (bLC 19) from by decide +kernel,
-      show (s544.rows[78]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_20 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 20 σ * wF 20 σ = zF 20 σ := by
@@ -1368,14 +788,6 @@ theorem E2_20 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[81]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_20 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 20 σ * (1 - zF 20 σ) = 0 := by
-  have hrow := rowSat σ h 82 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[82]).a = ZLC.toF (⟨0, [(1, 4451)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[82]).b = ZLC.toF (bLC 20) from by decide +kernel,
-      show (s544.rows[82]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_21 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 21 σ * wF 21 σ = zF 21 σ := by
@@ -1395,14 +807,6 @@ theorem E2_21 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[85]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_21 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 21 σ * (1 - zF 21 σ) = 0 := by
-  have hrow := rowSat σ h 86 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[86]).a = ZLC.toF (⟨0, [(1, 4456)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[86]).b = ZLC.toF (bLC 21) from by decide +kernel,
-      show (s544.rows[86]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_22 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 22 σ * wF 22 σ = zF 22 σ := by
@@ -1422,14 +826,6 @@ theorem E2_22 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[89]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_22 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 22 σ * (1 - zF 22 σ) = 0 := by
-  have hrow := rowSat σ h 90 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[90]).a = ZLC.toF (⟨0, [(1, 4461)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[90]).b = ZLC.toF (bLC 22) from by decide +kernel,
-      show (s544.rows[90]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_23 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 23 σ * wF 23 σ = zF 23 σ := by
@@ -1449,14 +845,6 @@ theorem E2_23 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[93]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_23 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 23 σ * (1 - zF 23 σ) = 0 := by
-  have hrow := rowSat σ h 94 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[94]).a = ZLC.toF (⟨0, [(1, 4466)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[94]).b = ZLC.toF (bLC 23) from by decide +kernel,
-      show (s544.rows[94]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem E1_24 (σ : ℕ → F) (h : Sat circuit σ) :
     nF 24 σ * wF 24 σ = zF 24 σ := by
@@ -1476,14 +864,6 @@ theorem E2_24 (σ : ℕ → F) (h : Sat circuit σ) :
       show (s544.rows[97]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
   simpa [ZLC.toF, Xark.R1cs.LC.eval, nF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
-theorem E3_24 (σ : ℕ → F) (h : Sat circuit σ) :
-    wF 24 σ * (1 - zF 24 σ) = 0 := by
-  have hrow := rowSat σ h 98 (by decide)
-  rw [Xark.R1cs.Row.Sat] at hrow
-  rw [show (s544.rows[98]).a = ZLC.toF (⟨0, [(1, 4471)]⟩ : ZLC) from by decide +kernel,
-      show (s544.rows[98]).b = ZLC.toF (bLC 24) from by decide +kernel,
-      show (s544.rows[98]).c = ZLC.toF (⟨0, []⟩ : ZLC) from by decide +kernel] at hrow
-  simpa [ZLC.toF, Xark.R1cs.LC.eval, wF, zF, bLC, zvar, sub_eq_add_neg] using hrow
 
 theorem P_0 (σ : ℕ → F) (h : Sat circuit σ) :
     (ZLC.toF (borrow 1)).eval σ * (1 - zF 1 σ) = (ZLC.toF (borrow 2)).eval σ := by
@@ -2307,13 +1687,5 @@ theorem borrowBit_24 (σ : ℕ → F) (h : Sat circuit σ) : borrowF 24 σ = 0 �
   rw [hrec]
   rcases borrowBit_23 σ h with h1 | h1 <;> rcases bBit_23 σ h with h2 | h2 <;> simp [h1, h2]
 
-theorem borrowBit_25 (σ : ℕ → F) (h : Sat circuit σ) : borrowF 25 σ = 0 ∨ borrowF 25 σ = 1 := by
-  have hp := P_23 σ h
-  have hrec : borrowF 25 σ = borrowF 24 σ * bF 24 σ := by
-    rw [show borrowF 25 σ = (ZLC.toF (borrow 25)).eval σ from rfl]
-    rw [← hp]
-    simp [borrowF, bF]
-  rw [hrec]
-  rcases borrowBit_24 σ h with h1 | h1 <;> rcases bBit_24 σ h with h2 | h2 <;> simp [h1, h2]
 
 end Xark.Circuits.Rsa2048

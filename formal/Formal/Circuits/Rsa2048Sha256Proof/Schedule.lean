@@ -245,8 +245,6 @@ theorem xadd_eval (l l' : ZLC) (σ : ℕ → F) :
   simp only [xadd, ZLC.toF, LC.eval, List.map_append, List.sum_append, Int.cast_add]
   ring
 
-theorem xzero_eval (σ : ℕ → F) : (ZLC.toF (⟨0, []⟩ : ZLC)).eval σ = 0 := by
-  simp [ZLC.toF, LC.eval]
 
 /-! ### Normalizing a combination with integer coefficients
 

@@ -44,8 +44,6 @@ def xemBitsEnv (σ : ℕ → F) : TVar → F
   | .plug j => σ (xDigestBit j)
   | .wit _ => 0
 
-theorem xemBitsEnv_plug (σ : ℕ → F) (j : ℕ) :
-    xemBitsEnv σ (.plug j) = σ (xDigestBit j) := rfl
 
 /-- The template has no rows, so every assignment satisfies it. -/
 theorem xemBits_sat (σ : ℕ → F) :

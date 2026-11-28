@@ -87,8 +87,6 @@ theorem rhoF_wit {v : ℕ} (h1 : 8294 ≤ v) (h2 : v ≤ 8517) :
     rhoF v = rhoWit ((v - 8294) / 7) ((v - 8294) % 7) := by
   rw [rhoF, if_neg (by omega), if_neg (by omega), if_pos h2]
 
-theorem rhoF_mid {v : ℕ} (h1 : 8518 ≤ v) (h2 : v ≤ 16745) : rhoF v = LC.var (v + 32296) := by
-  rw [rhoF, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos h2]
 
 theorem rhoF_big {v : ℕ} (h : 16746 ≤ v) : rhoF v = LC.var (v + 32552) := by
   rw [rhoF, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
@@ -1400,18 +1398,7 @@ theorem pn_transport {σ : ℕ → F} {cw cx : Call}
     Xark.Circuits.Rsa2048.pn cw (sigmaW σ) i = Xark.Circuits.Rsa2048.pn cx σ i :=
   pn_transport_at i (h i)
 
-/-- The words readers' plug values are the new readers' (`n`'s and `sig`'s limbs). -/
-theorem pn_reader_n {σ : ℕ → F} (i : ℕ) :
-    Xark.Circuits.Rsa2048.pn (wcallAt 0) (sigmaW σ) i
-      = Xark.Circuits.Rsa2048.pn (xcallAt 0) σ i :=
-  pn_transport (cw := wcallAt 0) (cx := xcallAt 0)
-    (fun i => plug_bind_getD (by decide +kernel) i) i
 
-theorem pn_reader_s {σ : ℕ → F} (i : ℕ) :
-    Xark.Circuits.Rsa2048.pn (wcallAt 1) (sigmaW σ) i
-      = Xark.Circuits.Rsa2048.pn (xcallAt 1) σ i :=
-  pn_transport (cw := wcallAt 1) (cx := xcallAt 1)
-    (fun i => plug_bind_getD (by decide +kernel) i) i
 
 /-- `wcallAt 40` (the first square): all 100 plugs (`a`, `m`, `q`, `r`). -/
 theorem pn_square40 {σ : ℕ → F} (i : ℕ) :
@@ -1434,12 +1421,5 @@ theorem final_take100 :
       = ((xcallAt 11253).plugs.take 100).map ZLC.toF := by
   decide +kernel
 
-theorem pn_final_lt {σ : ℕ → F} {i : ℕ} (hi : i < 100) :
-    Xark.Circuits.Rsa2048.pn (wcallAt 88) (sigmaW σ) i
-      = Xark.Circuits.Rsa2048.pn (xcallAt 11253) σ i := by
-  have h := plug_bind_getD final_take100 i
-  rw [getD_take (wcallAt 88).plugs (LC.cst 0) hi,
-    getD_take (xcallAt 11253).plugs (LC.cst 0) hi] at h
-  exact pn_transport_at i h
 
 end Xark.Circuits.Rsa2048Sha256Proof
