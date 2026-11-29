@@ -171,6 +171,7 @@ def wAllTerms (t : ℕ) : List (ℤ × ℕ) :=
 def wAllConst (t : ℕ) : ℤ := if t < 16 then wConst t else 0
 
 /-- `W[t]`'s plug as the terminal calls carry it. -/
-def wPlugLC (t : ℕ) : ZLC := ⟨wAllConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wAllTerms t)⟩
+def wPlugLC (t : ℕ) : ZLC :=
+  ⟨wAllConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wAllTerms t)⟩
 
 end Xark.Circuits.Rsa2048Sha256Proof

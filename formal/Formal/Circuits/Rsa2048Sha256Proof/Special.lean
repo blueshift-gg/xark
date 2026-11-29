@@ -362,7 +362,7 @@ theorem spSrc_bit_eq (s : Src) (σ : ℕ → F) (h : ∀ i < 32, IsBit (s.bit σ
     (hi : i < 32) : s.bit σ i = (if (Src.val s σ).testBit i then 1 else 0) := by
   have hv : ∀ j < 32, (s.bit σ j).val ≤ 1 := fun j hj => Xark.Templates.Add32.isBit_val (h j hj)
   have hiff := Xark.Sha256Spec.testBit_sum_range_word (fun j => (s.bit σ j).val) 32 hv i hi
-  show s.bit σ i = if (∑ j ∈ Finset.range 32, (s.bit σ j).val * 2 ^ j).testBit i then 1 else 0
+  change s.bit σ i = if (∑ j ∈ Finset.range 32, (s.bit σ j).val * 2 ^ j).testBit i then 1 else 0
   exact Xark.Templates.Add32.bit_eq_testBit (h i hi) hiff
 
 /-- `natBit r`'s canonical value is `r`, for `r < 2`. -/
@@ -713,11 +713,14 @@ theorem spMaj_sum (start : ℕ) (wa wb wc : ℕ → ZLC) (Wa Wb Wc : ℕ) (σ : 
       spCall_sat (f := fun i => ⟨Xark.Templates.Maj3.template, [wa i, wb i, wc i],
         start + 2 * i⟩) hsat hi
     have hspec := spMaj3_spec _ _ _ _ σ (hinsa i hi) (hinsb i hi) (hinsc i hi) hcall
-    have e0 : ((wa i).toF.eval σ).val = (if (Xark.Sha256Spec.natWord Wa) ⟨i, hi⟩ then 1 else 0) := by
+    have e0 : ((wa i).toF.eval σ).val
+        = (if (Xark.Sha256Spec.natWord Wa) ⟨i, hi⟩ then 1 else 0) := by
       rw [hvala i hi]; rfl
-    have e1 : ((wb i).toF.eval σ).val = (if (Xark.Sha256Spec.natWord Wb) ⟨i, hi⟩ then 1 else 0) := by
+    have e1 : ((wb i).toF.eval σ).val
+        = (if (Xark.Sha256Spec.natWord Wb) ⟨i, hi⟩ then 1 else 0) := by
       rw [hvalb i hi]; rfl
-    have e2 : ((wc i).toF.eval σ).val = (if (Xark.Sha256Spec.natWord Wc) ⟨i, hi⟩ then 1 else 0) := by
+    have e2 : ((wc i).toF.eval σ).val
+        = (if (Xark.Sha256Spec.natWord Wc) ⟨i, hi⟩ then 1 else 0) := by
       rw [hvalc i hi]; rfl
     rw [hspec, e0, e1, e2, Xark.Sha256Spec.bitVal_of_lt _ _ hi,
       Xark.Sha256Spec.majWord_nat]
@@ -959,7 +962,7 @@ theorem round0_sem (σ : ℕ → F) (h : Sat round0Segs σ) (hW : xW σ 0 < 2 ^ 
     spSrc_val_lt _ σ hbitsE
   have hEterms : (spTermsVal (wPlugLC 0).terms σ).val = xW σ 0 := by
     have hc0 : (wPlugLC 0).const = 0 := by decide
-    show (spTermsVal (wPlugLC 0).terms σ).val = ((ZLC.toF (wPlugLC 0)).eval σ).val
+    change (spTermsVal (wPlugLC 0).terms σ).val = ((ZLC.toF (wPlugLC 0)).eval σ).val
     rw [zlc_eval_eq, hc0]
     simp only [Int.cast_zero, zero_add, spTermsVal]
   have hEval : ((ZLC.toF (⟨(spR0EConst : ℤ), (wPlugLC 0).terms⟩ : ZLC)).eval σ).val

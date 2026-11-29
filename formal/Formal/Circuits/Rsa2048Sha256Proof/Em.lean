@@ -28,7 +28,8 @@ per bit, each `v · v = v`. So "the digest bits are bits" is one `isBit_of_mul_s
 per bit rather than a `ToBits.soundness` per byte.
 
 The segment plumbing (`xseg`, `xcallAt`, `xcall_sat_of`, the two input readers) is
-`Tail.lean`'s; this file starts from the digest bits. `xdigest_rows` pins those 256 rows to `xbitRow` (`decide +kernel` on the window, so
+`Tail.lean`'s; this file starts from the digest bits. `xdigest_rows` pins those 256 rows
+to `xbitRow` (`decide +kernel` on the window, so
 the variable model is checked against the exported rows, not trusted); `xDigestBit_isBit`
 turns each row into `0`/`1`. `xemTerms`/`xemCanon` name the terminal call's limbs,
 `xem_plug` matches the exported plugs against them, and `weighted_ltW`/`val_weightedW`

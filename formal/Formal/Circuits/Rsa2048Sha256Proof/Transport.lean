@@ -228,7 +228,7 @@ theorem wbit_eval_zero (σ : ℕ → F) {b : ℕ} (hb : b < 32) :
       = ∑ s ∈ Finset.range 7,
           (2 : F) ^ (s + 1) * σ (xDigestBit (8 * (31 - b) + (s + 1))) := by
     refine Finset.sum_congr rfl fun s hs => ?_
-    show (2 : F) ^ (s + 1) * sigmaW σ (8294 + 7 * b + s)
+    change (2 : F) ^ (s + 1) * sigmaW σ (8294 + 7 * b + s)
       = (2 : F) ^ (s + 1) * σ (xDigestBit (8 * (31 - b) + (s + 1)))
     rw [sigmaW_wit σ hb (Finset.mem_range.mp hs)]
     have hidx : 8 * (31 - b) + s + 1 = 8 * (31 - b) + (s + 1) := by omega
@@ -298,7 +298,7 @@ theorem tobits_sat (g : ℕ → F) (σ' : TVar → F)
       rcases hbit (i + 1) (by omega) with h | h <;> rw [h] <;> ring
     · rw [hsum]
       rcases hbit 0 (by omega) with h | h <;> rw [h] <;> ring
-  show Xark.R1cs.Sat Xark.Templates.ToBits.template.rows σ'
+  change Xark.R1cs.Sat Xark.Templates.ToBits.template.rows σ'
   rw [Xark.Templates.ToBits.rows_eq]
   exact (Xark.Templates.ToBits.sat_iff 7 σ').mpr hconj
 
@@ -320,7 +320,7 @@ theorem tobits_seg_at (σ : ℕ → F) (h : Sat Rsa2048Sha256.circuit σ) (n b :
         simp only [Call.env, hgd, ZLC.toF, Int.cast_zero, Int.cast_one, List.map_cons,
           List.map_nil]
       have hp : ((wcallAt n).lift (sigmaW σ)) (.plug 0) = sigmaW σ (8262 + b) := by
-        show (Call.env (wcallAt n) (.plug 0)).eval (sigmaW σ) = sigmaW σ (8262 + b)
+        change (Call.env (wcallAt n) (.plug 0)).eval (sigmaW σ) = sigmaW σ (8262 + b)
         rw [h1]
         simp only [LC.eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, zero_add,
           one_mul, add_zero]
@@ -1360,7 +1360,7 @@ theorem sat_words (σ : ℕ → F) (h : Sat Rsa2048Sha256.circuit σ) :
   have hrows : Xark.Circuit.rows Rsa2048Words.circuit
       = (List.range 89).flatMap (fun n => (wseg n).rows) := by
     rw [Xark.Circuit.rows, hcirc, List.flatMap_map]
-  show Xark.R1cs.Sat (Xark.Circuit.rows Rsa2048Words.circuit) (sigmaW σ)
+  change Xark.R1cs.Sat (Xark.Circuit.rows Rsa2048Words.circuit) (sigmaW σ)
   rw [hrows]
   intro r hr
   obtain ⟨n, hn, hr⟩ := List.mem_flatMap.mp hr

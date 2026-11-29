@@ -166,7 +166,7 @@ theorem xemOut_bounds (σ : ℕ → F) (h : Sat Xark.Circuits.Rsa2048Sha256.circ
   have h1 : ∀ j < 256, xDigestBits σ j ≤ 1 := by
     intro j hj
     have hb := Xark.Templates.Add32.isBit_val (xDigestBit_isBit σ h hj)
-    show ((σ (xDigestBit j)).val : ℤ) ≤ 1
+    change ((σ (xDigestBit j)).val : ℤ) ≤ 1
     exact_mod_cast hb
   obtain ⟨hl0, hl1⟩ := xlimbOf_bounds (xDigestBits σ) h0 h1 q
   obtain ⟨he0, he1⟩ := xem82_bounds q hq

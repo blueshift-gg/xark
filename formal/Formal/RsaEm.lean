@@ -8,6 +8,8 @@ import Formal.GroupedColumns
 import Mathlib.Tactic
 
 set_option linter.style.header false
+-- The 2048-bit prefix is one numeral; it cannot be wrapped.
+set_option linter.style.longLine false
 
 /-!
 # `sha256_em_bits_82`: the encoded message

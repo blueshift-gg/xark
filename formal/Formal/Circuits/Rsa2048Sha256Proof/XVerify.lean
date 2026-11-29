@@ -122,7 +122,7 @@ theorem xDigestSum_lt (σ : ℕ → F) (h : Sat Rsa2048Sha256.circuit σ) :
     refine Finset.sum_le_sum fun j hj => ?_
     have hb : xDigestBits σ j ≤ 1 := by
       have := Xark.Templates.Add32.isBit_val (xDigestBit_isBit σ h (Finset.mem_range.mp hj))
-      show ((σ (xDigestBit j)).val : ℤ) ≤ 1
+      change ((σ (xDigestBit j)).val : ℤ) ≤ 1
       exact_mod_cast this
     calc xDigestBits σ j * 2 ^ j ≤ 1 * 2 ^ j :=
           mul_le_mul_of_nonneg_right hb (by positivity)

@@ -608,7 +608,7 @@ theorem schedTerms_eval (t : ℕ) (σ : ℕ → F) :
 theorem wPlugLC_of_sched (t : ℕ) (ht : 16 ≤ t) :
     wPlugLC t = ⟨0, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (schedTerms t)⟩ := by
   have h : ¬ t < 16 := by omega
-  show (⟨wAllConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wAllTerms t)⟩ : ZLC) = _
+  change (⟨wAllConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wAllTerms t)⟩ : ZLC) = _
   rw [wAllConst, wAllTerms, if_neg h, if_neg h]
 
 /-- **A schedule word's value as the circuit carries it**: its 32 output bits. -/
@@ -696,7 +696,8 @@ theorem xsigmaBit_eq_xor3 (s r1 r2 sh : ℕ) (σ : ℕ → F) (hval : xW σ s = 
     (Xark.rotr (Xark.Sha256Spec.natWord (xW σ s)) r2)
     (Xark.shr (Xark.Sha256Spec.natWord (xW σ s)) sh) ⟨i, hi⟩
   simp only [Xark.rotr, Xark.shr, Xark.Sha256Spec.natWord_testBit] at hx ⊢
-  by_cases hs : i + sh < 32 <;> simp [hs] at hx ⊢ <;> exact hx
+  by_cases hs : i + sh < 32 <;>
+    simp only [hs, ↓reduceDIte, ↓reduceIte, Bool.false_eq_true, add_zero] at hx ⊢ <;> exact hx
 
 /-- **A `σ₁` run's weighted sum is `sigma1Val` of the operand.** -/
 theorem xsigma1Val_run (s : ℕ) (σ : ℕ → F) (hval : xW σ s = xWbits σ s)
@@ -753,7 +754,8 @@ theorem sum_bitOf_val (S : F) :
     rw [Nat.testBit_mod_two_pow]
     simp [hi]
   rw [show (∑ i ∈ Finset.range 32, 2 ^ i * (if S.val.testBit i then 1 else 0))
-      = (∑ i ∈ Finset.range 32, (if (S.val % 2 ^ 32).testBit i = true then 1 else 0) * 2 ^ i) from by
+      = (∑ i ∈ Finset.range 32,
+          (if (S.val % 2 ^ 32).testBit i = true then 1 else 0) * 2 ^ i) from by
     refine Finset.sum_congr rfl fun i hi => ?_
     rw [h1 i (Finset.mem_range.mp hi)]
     by_cases h : S.val.testBit i <;> simp [h]]
@@ -992,7 +994,8 @@ theorem xbyte_spec (p : ℕ) (hp : p < 53) (σ : ℕ → F)
       rw [← xbyteBitLC_zero_bind p]
     have htail : (List.map
         (fun i => (Xark.R1cs.LC.bind (Xark.R1cs.LC.var (.wit i))
-          (⟨Xark.Templates.ToBits.template, [⟨0, [((1 : ℤ), p)]⟩], 8315 + 7 * p⟩ : Call).env).eval σ)
+          (⟨Xark.Templates.ToBits.template, [⟨0, [((1 : ℤ), p)]⟩],
+            8315 + 7 * p⟩ : Call).env).eval σ)
         (List.range 7))
         = (List.range 7).map (fun i => σ (8315 + 7 * p + i)) := by
       refine List.map_congr_left fun i _ => ?_
@@ -1187,7 +1190,10 @@ theorem xwbit_eval_block (t i : ℕ) (ht : t < 16) (hi : i < 32) (σ : ℕ → F
     rw [padBits_getD_ge _ hlen _ hp424 hp512, hpidx]
     rcases hcases with h|h|h|h|h|h|h|h|h|h|h <;> rw [h] at ⊢ <;>
       rcases jcases with h'|h'|h'|h'|h'|h'|h'|h' <;> rw [h'] at ⊢
-    all_goals simp [padByte, xpadBitLC, ZLC.toF, LC.eval]
+    all_goals simp only [LC.eval, ZLC.toF, padByte, xpadBitLC, Nat.testBit_zero, Nat.reduceMod,
+      zero_ne_one, decide_false, Bool.false_eq_true, ↓reduceIte, CharP.cast_eq_zero, Int.cast_zero,
+      List.map_nil, List.sum_nil, add_zero, Nat.reduceMul, tsub_zero, Nat.reduceSub, Nat.reduceAdd,
+      Nat.reduceEqDiff, Nat.reduceLT, Nat.add_one_sub_one]
     all_goals decide
   · have hpos_lt : 4 * t + 3 - i / 8 < 53 := by omega
     have hp424 : 32 * t + 31 - i < 424 := by rw [hpidx]; omega

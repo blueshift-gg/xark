@@ -91,7 +91,7 @@ reading the value is the four bytes' big-endian word; `val_bytes4` is the arithm
 /-- `wPlugLC` unfolds to the constant and the byte terms for a block word. -/
 theorem wPlugLC_of_lt_eq (t : ℕ) (ht : t < 16) :
     wPlugLC t = (⟨wConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wTerms t)⟩ : ZLC) := by
-  show (⟨wAllConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wAllTerms t)⟩ : ZLC) = _
+  change (⟨wAllConst t, Xark.R1cs.normTerms Xark.Circuits.Rsa2048.leNat (wAllTerms t)⟩ : ZLC) = _
   rw [wAllConst, wAllTerms]
   simp only [if_pos ht]
 
@@ -141,7 +141,13 @@ theorem xW_eq_bytes (t : ℕ) (ht : t < 16) (σ : ℕ → F) (h : Sat Rsa2048Sha
   have hW := wPlugLC_of_lt_eq t ht
   rw [xW, hW, zlc_eval_eq, eval_normTerms_int]
   interval_cases t <;>
-    simp [wTerms, wConst, padByte, xbyte, List.range, List.range.loop]
+    simp only [wConst, padByte, mul_zero, zero_add, List.range, List.range.loop, List.map_cons,
+      List.map_nil, List.sum_cons, List.sum_nil, add_zero, Int.cast_zero, wTerms,
+      List.flatMap_cons, tsub_zero, Int.reducePow, Nat.add_one_sub_one, Nat.reduceSub, pow_one,
+      tsub_self, pow_zero, List.flatMap_nil, List.append_nil, List.cons_append, List.nil_append,
+      Int.cast_ofNat, Int.cast_one, one_mul, xbyte, Option.getD_none, mul_one, Nat.reduceAdd,
+      Nat.reduceMul, Nat.cast_ofNat, Int.reduceMul, CharP.cast_eq_zero, Option.getD_some,
+      zero_mul, ZMod.val_zero, Nat.cast_one, Int.reduceAdd]
   all_goals
     first
     | (rw [val_bytes4] <;> exact (xbyte_spec _ (by norm_num) σ h).1)
@@ -202,7 +208,7 @@ theorem sum_bits_eq_sum_bytes (b : ℕ → ℕ) (hb : ∀ k < 4, b k < 2 ^ 8) :
     have hk4 : k < 4 := Finset.mem_range.mp hk
     have h1 : 4 - 1 - k = 3 - k := by omega
     rw [h1]
-    show b (3 - k) * 256 ^ k = b (3 - k) * 256 ^ (3 - (3 - k))
+    change b (3 - k) * 256 ^ k = b (3 - k) * 256 ^ (3 - (3 - k))
     rw [show 3 - (3 - k) = k from by omega]
   rw [hrefl, Finset.sum_range_reflect (fun j => b j * 256 ^ (3 - j)) 4]
 

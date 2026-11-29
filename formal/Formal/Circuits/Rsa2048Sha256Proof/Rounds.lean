@@ -317,7 +317,7 @@ theorem src_bit_eq (s : Src) (σ : ℕ → F)
   have hv : ∀ j < 32, (s.bit σ j).val ≤ 1 :=
     fun j hj => Xark.Templates.Add32.isBit_val (h j hj)
   have hiff := Xark.Sha256Spec.testBit_sum_range_word (fun j => (s.bit σ j).val) 32 hv i hi
-  show s.bit σ i = if (∑ j ∈ Finset.range 32, (s.bit σ j).val * 2 ^ j).testBit i then 1 else 0
+  change s.bit σ i = if (∑ j ∈ Finset.range 32, (s.bit σ j).val * 2 ^ j).testBit i then 1 else 0
   exact Xark.Templates.Add32.bit_eq_testBit (h i hi) hiff
 
 theorem sigma1Call_ins (vb : ℕ) (e : Src) (i : ℕ) (σ : ℕ → F) :
