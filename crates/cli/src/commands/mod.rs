@@ -422,7 +422,7 @@ pub fn read_public_inputs(xark_dir: &std::path::Path, arg: &str) -> Result<Vec<F
 pub fn parse_input_text(text: &str, source: &std::path::Path) -> Result<BTreeMap<String, String>> {
     let mut out = BTreeMap::new();
     for (lineno, raw) in text.lines().enumerate() {
-        let line = raw.split('#').next().unwrap_or("").trim();
+        let line = uncommented(raw).trim();
         if line.is_empty() {
             continue;
         }
@@ -437,6 +437,24 @@ pub fn parse_input_text(text: &str, source: &std::path::Path) -> Result<BTreeMap
         out.insert(name.trim().to_string(), value.to_string());
     }
     Ok(out)
+}
+
+/// `line` of an inputs file without its `#` comment. A `#` inside a quoted value
+/// (`document = "Apt #4"`) is part of the value: there, only one after the closing
+/// quote starts a comment.
+fn uncommented(line: &str) -> &str {
+    let quoted = line.split_once('=').and_then(|(name, value)| {
+        let v = value.trim_start();
+        let quote = v.chars().next().filter(|c| matches!(c, '"' | '\''))?;
+        let close = v[1..].find(quote).filter(|_| !name.contains('#'))?;
+        // Past the closing quote: the opening one, the value and the closing one.
+        Some(line.len() - v.len() + close + 2)
+    });
+    let from = quoted.unwrap_or(0);
+    match line[from..].find('#') {
+        Some(i) => &line[..from + i],
+        None => line,
+    }
 }
 
 /// Render a copy-pasteable `--inputs` JSON template naming every declared input,
@@ -588,7 +606,7 @@ pub fn satisfaction_check(
 /// **Streaming** witness solve for `xark prove`, straight from the compact
 /// `circuit.xbc` bytes — never materializing the full flat program
 /// (`witness_gen` is the multi-GB bulk on non-native folding/IVC circuits). No
-/// constraint check or soundness analysis: the proof self-verifies, and
+/// constraint check or soundness analysis: `--verify` checks the proof, and
 /// soundness is checked by the circuit's tests and `xark check --inputs`.
 ///
 /// Returns each variable's value by id (`None` where the solve set none). If
@@ -807,7 +825,7 @@ pub enum KeyFit {
     Same,
     /// Made from another build of the same constraint system (another Rust version
     /// laid out `circuit.xbc` differently). It may not fit: a key fits the build it
-    /// was made from, and the prover's self-check catches one whose rows don't.
+    /// was made from, and `xark prove --verify` catches one whose rows don't.
     SameCircuit,
     /// Made for a different circuit.
     Different,
@@ -873,6 +891,37 @@ mod tests {
 
         assert_eq!(inputs.get("path[0]").map(String::as_str), Some("12"));
         assert_eq!(inputs.get("amount").map(String::as_str), Some("34"));
+    }
+
+    /// A `#` inside a quoted value is part of the value (a `Text` such as a flat
+    /// number): only one outside the quotes starts a comment.
+    #[test]
+    fn a_hash_in_a_quoted_value_is_kept() {
+        let inputs = parse_input_text(
+            r##"# doc = "ignored"
+doc = "Apt #4"  # the flat
+tag = '#1'
+n = 5 # five
+bare = Apt #4
+open = "Apt # 4
+"##,
+            Path::new("witness.inputs"),
+        )
+        .unwrap();
+        let got: Vec<(&str, &str)> = inputs
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("bare", "Apt"),
+                ("doc", "Apt #4"),
+                ("n", "5"),
+                ("open", "Apt"),
+                ("tag", "#1"),
+            ]
+        );
     }
 
     /// `--inputs` is read against `schema.json`: values in natural forms, ranges

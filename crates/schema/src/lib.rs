@@ -244,7 +244,7 @@ impl Schema {
         format!("{n:?}")
     }
 
-    /// The type at input path `path` (`id`, `id.born`, `msg[3]`).
+    /// The type at input path `path` (`id`, `id.born`, `msg[3]`, `pair.0`).
     fn type_at(&self, path: &str) -> Option<Value> {
         let root = path.split(['.', '[']).next()?;
         let mut ty = self.inputs().find(|i| i["name"] == root)?["type"].clone();
@@ -256,11 +256,19 @@ impl Schema {
                     .find(['.', '['])
                     .map_or(rest.len(), |e| i + 1 + e);
                 let f = &rest[i + 1..end];
-                let def = self.def(ty["ref"].as_str()?);
-                ty = def["struct"].as_array()?.iter().find(|x| {
-                    x["name"] == f || camel(x["name"].as_str().unwrap_or_default()) == f
-                })?["type"]
-                    .clone();
+                ty = if let Some(t) = ty["tuple"].as_array() {
+                    // A tuple's elements are named by position (`pair.0`), as
+                    // `leaf_names` names them: `pair.00` or `pair.+0` would parse to
+                    // the same index but never match the leaf, so they stay unknown.
+                    let n = f.parse::<usize>().ok().filter(|n| n.to_string() == f)?;
+                    t.get(n)?.clone()
+                } else {
+                    let def = self.def(ty["ref"].as_str()?);
+                    def["struct"].as_array()?.iter().find(|x| {
+                        x["name"] == f || camel(x["name"].as_str().unwrap_or_default()) == f
+                    })?["type"]
+                        .clone()
+                };
                 i = end;
             } else if rest[i..].starts_with('[') {
                 let end = rest[i..].find(']')? + i;
@@ -1133,6 +1141,11 @@ fn bytes(v: &Value) -> Result<Vec<u8>, String> {
                 .strip_prefix("0x")
                 .or_else(|| s.trim().strip_prefix("0X"))
                 .ok_or_else(|| format!("expected 0x-hex bytes, got {s:?}"))?;
+            // Hex digits only: `from_str_radix` below would take a sign (`+a` as
+            // 10), and the pairs are cut by byte, so every character must be ASCII.
+            if !h.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return Err(format!("invalid hex {s:?}"));
+            }
             if h.len() % 2 != 0 {
                 return Err(format!("{s:?} has an odd number of hex digits"));
             }
@@ -1451,6 +1464,54 @@ mod tests {
                 "{s}"
             );
         }
+    }
+
+    /// A tuple's elements are leaves like any other (`pair.0`, as a missing-input
+    /// error names them), so they can be given flat, as an
+    /// array's (`msg[0]`) and a struct's (`id.born`) can: in an inputs file of
+    /// `name = value` lines that is the only way to give one.
+    #[test]
+    fn tuple_elements_are_given_by_path() {
+        let s = Schema::parse(
+            r#"{"version": 2,
+              "inputs": [
+                {"name": "pair", "visibility": "public",
+                 "type": {"tuple": [{"uint": 8}, {"int": 8}]}},
+                {"name": "pts", "visibility": "public",
+                 "type": {"array": {"of": {"tuple": [{"uint": 8}, "field"]}, "len": 1}}}],
+              "types": {}, "public_inputs": ["pair.0", "pair.1", "pts[0].0", "pts[0].1"]}"#,
+        )
+        .unwrap();
+        let nested = s
+            .public_inputs(&json!({"pair": [7, -1], "pts": [[2, "3"]]}))
+            .unwrap();
+        let flat = s
+            .public_inputs(&json!({"pair.0": "7", "pair.1": "-1", "pts[0].0": 2, "pts[0].1": 3}))
+            .unwrap();
+        assert_eq!(flat, nested);
+        // Past the tuple, or not a position: no such input.
+        for key in ["pair.2", "pair.x", "pair.0.0", "pair.00", "pair.+0"] {
+            let e = s.public_inputs(&json!({ key: 1 })).unwrap_err();
+            assert!(e.message.contains("unknown input"), "{key}: {e}");
+        }
+    }
+
+    /// Hex bytes are pairs of hex digits and nothing else, as the client's `fromHex`
+    /// reads them: no sign on a pair (`u8::from_str_radix` takes `+a`), and a
+    /// character past ASCII is an error, not a slice through the middle of it.
+    #[test]
+    fn hex_bytes_are_hex_digits_only() {
+        assert_eq!(bytes(&json!("0x0aFf")).unwrap(), [0x0a, 0xff]);
+        assert_eq!(bytes(&json!(" 0X6162 ")).unwrap(), [0x61, 0x62]);
+        for bad in ["0x+a+b", "0x-1", "0x6g", "0xa\u{e9}1", "0x\u{e9}"] {
+            let e = bytes(&json!(bad)).unwrap_err();
+            assert!(e.contains("invalid hex"), "{bad}: {e}");
+        }
+        // Through an input: a `[u8; 2]` given as signed digits is refused, by name.
+        let mut v = inputs();
+        v["msg"] = json!("0x+a+b");
+        let e = schema().leaves(&v).unwrap_err();
+        assert_eq!(e.path, "msg", "{e}");
     }
 
     #[test]
