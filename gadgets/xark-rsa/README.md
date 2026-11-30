@@ -16,13 +16,13 @@ material.
 
 ## Use
 
-The zkGolf-style byte input, which is what `examples/rsa2048` uses:
+The zkGolf-style byte input, which is what `examples/rsa2048_pkcs1_sha256` uses:
 
 ```rust
 use xark::prelude::*;
 
 #[circuit]
-pub fn rsa2048(n: Public<[u8; 256]>, sig: Private<[u8; 256]>, digest: Public<[u8; 32]>) {
+pub fn rsa2048_pkcs1_sha256(n: Public<[u8; 256]>, sig: Private<[u8; 256]>, digest: Public<[u8; 32]>) {
     xark_rsa::verify_sha256_bytes(n, sig, digest);
 }
 ```
@@ -34,7 +34,7 @@ use xark::prelude::*;
 use xark_rsa::prelude::*;
 
 #[circuit]
-pub fn rsa2048(n: Public<U2048>, sig: Private<U2048>, digest: Public<[u8; 32]>) {
+pub fn rsa2048_pkcs1_sha256(n: Public<U2048>, sig: Private<U2048>, digest: Public<[u8; 32]>) {
     xark_rsa::verify_sha256(n, sig, digest);
 }
 ```
@@ -88,7 +88,7 @@ digest can be private too.
 
 ## Cost
 
-* The byte-input example (`examples/rsa2048`, the zkGolf-style public input)
+* The byte-input example (`examples/rsa2048_pkcs1_sha256`, the zkGolf-style public input)
   verifies in **125,856 constraints** (`CircuitHash`'s row count for its
   `Formal/Circuits` export); the harness counts **127,089 primitive constraints**
   and **124,995 multiplication gates**. The baseline before the golf was
@@ -112,7 +112,7 @@ digest can be private too.
 ## Guarantees and assumptions
 
 **The statement.** Every satisfying assignment of either entry point gives, by the
-Lean composition in `Formal/Circuits/Rsa2048/*`:
+Lean composition in `Formal/Circuits/Rsa2048Pkcs1Sha256/*`:
 
 * `2^2047 <= n < 2^2048` — the modulus is exactly 2048 bits;
 * `0 <= sig < n` — the signature representative is in range;
@@ -120,7 +120,7 @@ Lean composition in `Formal/Circuits/Rsa2048/*`:
   encoding of the 32-byte digest: `0x00 0x01`, 202 `0xff`, `0x00`, the 19-octet
   SHA-256 `DigestInfo` prefix, then the digest.
 
-`Formal/Circuits/Rsa2048/Rfc8017.lean` states RFC 8017's verifier and proves the
+`Formal/Circuits/Rsa2048Pkcs1Sha256/Rfc8017.lean` states RFC 8017's verifier and proves the
 above entails `verifySignature ... = true` for the `2048 / SHA-256 / e = 65537`
 instance. The proof is about the exported circuit, not a model: `CircuitHash.lean`
 re-hashes every segment against the compiler's rows in CI, `AxiomCheck.lean` rejects
@@ -132,9 +132,9 @@ gadget call in these circuits emits its proven template's rows.
 * **the digest is the SHA-256 of the message you mean.** Hashing is the caller's job,
   exactly as in RFC 8017 and the zkGolf interface. To have the binding checked inside
   the proof, hash in-circuit instead (`xark_sha256` + `verify_sha256_words`, as
-  `examples/rsa2048_sha256` does): that example's composition *is* proved end to end —
+  `examples/rsa2048_pkcs1_sha256_hashed` does): that example's composition *is* proved end to end —
   `x_digest_bit` identifies its 256 digest-bit variables with the bits of
-  `Sha256Spec.sha256` of the private message bytes (`Rsa2048Sha256Proof/Digest.lean`) —
+  `Sha256Spec.sha256` of the private message bytes (`Rsa2048Pkcs1Sha256HashedProof/Digest.lean`) —
   but it is a per-circuit theorem for that one 53-byte message, not a reusable
   `sha256` gadget contract;
 * `n`'s key structure (oddness, semiprimality) is not validated: the key allowlist or
@@ -181,18 +181,18 @@ digest.
   (`Formal/GroupedColumns.lean`), the step's rows give its `CarrySpec` row
   (`GroupedCarry.carry_of_sat`), and the chain's top level is `RsaChain.chain`
   (`em ≡ sig^65537`). The production circuit is exported and hash-gated
-  (`Formal/Circuits/Rsa2048.lean`, 125,856 rows in 597 segments). The two chain
+  (`Formal/Circuits/Rsa2048Pkcs1Sha256.lean`, 125,856 rows in 597 segments). The two chain
   gadgets' templates are modelled and proved row by row
   (`Formal/GroupedColumnsGadget.lean`, `Formal/GroupedColumnsSquareGadget.lean`),
   so each call gives `val a · val b = val q · val m + val rhs` from the limb
   bounds. The 17-call assembly (the chain's limb vectors and the q/r bounds),
   `minus_one`/`sig < n`, and the top-level statement are Lean theorems too:
-  `Formal/Circuits/Rsa2048/VerifyWide.lean`'s `verify_wide_spec` (`n` has 2048
+  `Formal/Circuits/Rsa2048Pkcs1Sha256/VerifyWide.lean`'s `verify_wide_spec` (`n` has 2048
   bits, `sig < n`, `EM < n`, `EM ≡ sig^65537 (mod n)`) and `rsa_verify_equation`
   (`sig^65537 mod n = EM`); the words and in-circuit-hash examples' statements are
   in `docs/security.md` §2.18.
   `cargo xtask lean-export --check` passes all 72 templates, `--coverage` passes
-  for `examples/rsa2048` (16 + 1 chain calls, 17/17 `range_check_q`, 16/16
+  for `examples/rsa2048_pkcs1_sha256` (16 + 1 chain calls, 17/17 `range_check_q`, 16/16
   `range_check_r` calls), and `cargo xtask digests` passes; the optimized digest
   is pinned in `tests/stable-digests.txt`.
 

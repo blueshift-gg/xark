@@ -12,7 +12,7 @@ set_option linter.unusedSimpArgs false
 namespace Xark.Templates.GroupedColumnsSquare.Consts
 open Xark.Template
 
-/-- LC plugs of calls in rsa2048. -/
+/-- LC plugs of calls in rsa2048_pkcs1_sha256. -/
 theorem soundness_free (σ : TVar → F) (h : template.Sat σ) :
     Spec (template.ins σ) (template.outs σ) :=
   soundness σ h

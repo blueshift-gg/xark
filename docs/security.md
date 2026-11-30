@@ -400,7 +400,7 @@ The 25×82 chain's range checks and per-step carries are Lean templates.
 zero; its 89-bit range check is what proves the division exact over the integers
 (a non-divisible numerator's quotient is at least `Fr/2^164 > 2^89`). The carry is
 a witness rather than an affine `num·2^-164` at a cost of two rows per step
-(`rsa2048`: 125,856 rows, 816 more): the next call then reads a variable, which is
+(`rsa2048_pkcs1_sha256`: 125,856 rows, 816 more): the next call then reads a variable, which is
 what makes the whole circuit exportable. `Formal/GroupedColumns.lean` proves the
 telescope: 24 carry rows plus the top row `d 48 + k 23 − BI = 0` imply the column
 identity `Σ_{c<49} d c · 2^(82c) = 0`, over the integers, with no dependence on
@@ -438,7 +438,7 @@ digest's integer. Each step's identity is a model theorem, and the two chain
 gadgets' templates instantiate them. The EM vector is a proven gadget too:
 `sha256_em_bits_82` emits no rows, its template pins the encoded message's 25 82-bit
 limb linear combinations, and `Sha256EmBits82.soundness` proves each output limb is
-`emOut` of the digest bits (coverage: its `rsa2048` call is covered with no
+`emOut` of the digest bits (coverage: its `rsa2048_pkcs1_sha256` call is covered with no
 assumptions). The byte packing's rows still have no separate template model; their
 identities are proved from the exported rows instead (`chainN_eq_bytes`,
 `chainSig_eq_bytes`, and `chainEm_bytes_32`, which turns the EM's 256 digest bits
@@ -456,7 +456,7 @@ big-endian `n` (`chainN_eq_bytes`), the first accumulator is the 256-byte `sig`
 and `chain_congruence_public` states
 `EM_PREFIX + Σ_{k<32} digest_k·256^(31−k) ≡ sig^65537 (mod n)` over the public bytes.
 
-`minus_one` and `sig < n` are the same treatment. `Formal/Circuits/Rsa2048/SigLt.lean`
+`minus_one` and `sig < n` are the same treatment. `Formal/Circuits/Rsa2048Pkcs1Sha256/SigLt.lean`
 through `SigLt5.lean` read s544's `is_zero` bits and borrow rows, prove every borrow is
 0 or 1 (`bBit`, `borrowBit`), give the per-limb value formula
 `out_i = n_i − borrow_i + 2^82·borrow_{i+1}` by cases on the borrow bits (no subtraction
@@ -480,12 +480,12 @@ statement zk.golf's `RSASSAPKCS1v15` challenge takes as its `Spec`; the file is 
 transcription of RFC 8017, not of zk.golf's unlicensed source.
 
 The 17×121 (whole-number) example gets the same treatment in
-`Formal/Circuits/Rsa2048/Words*.lean`, over the exported `Rsa2048Words` circuit
+`Formal/Circuits/Rsa2048Pkcs1Sha256/Words*.lean`, over the exported `Rsa2048Pkcs1Sha256Words` circuit
 (139,868 rows in 89 segments, `fnv1a64:1758a6b6ad3aeb24`): the input-reader bounds,
 `convert_wide`'s value identity and the 2048-bit modulus, `minus_one(n) = n − 1`,
 `sig < n`, the 16 square identities, the chain congruence
 `EM ≡ sig^65537 (mod n)`, and the terminal call's EM array bound. That bound is
-`Formal/Circuits/Rsa2048/WordsEm.lean`'s `w_hEm`: the final `grouped_columns` call's
+`Formal/Circuits/Rsa2048Pkcs1Sha256/WordsEm.lean`'s `w_hEm`: the final `grouped_columns` call's
 `r` array is the `sha256_em_bits_82` output, a `2^t`-weighted sum of the 32 `to_bits`
 calls' digest bits, and each of those bits is 0 or 1 by the gadget's contract over the
 same rows, so `weighted_ltW` puts every limb below `2^82` — the words analogue of the
@@ -495,13 +495,13 @@ failed check leaves the circuit unsatisfiable — the prover cannot produce a pr
 rejection is not a `false` return; the crate's tests pin `sig == n`, `sig > n`, a
 2047-bit `n`, a flipped signature byte and a tampered digest, on both entry points.
 
-`examples/rsa2048_sha256` closes the remaining gap in the *circuit*: the message is
+`examples/rsa2048_pkcs1_sha256_hashed` closes the remaining gap in the *circuit*: the message is
 private, `xark_sha256::sha256` hashes it in-circuit (53 bytes, one padded block), and
 its eight 32-bit words feed `verify_sha256_words`, so the relation the example proves is
-RFC 8017's with `digest = H(M)`, sharing `rsa2048`'s key (157,438 rows in the export;
+RFC 8017's with `digest = H(M)`, sharing `rsa2048_pkcs1_sha256`'s key (157,438 rows in the export;
 `xark inspect` reports 156,460 constraints; `cfc0560f…`/`a3f6f8c9…` in
 `tests/stable-digests.txt`). Its Lean side is now complete, in
-`Formal/Circuits/Rsa2048Sha256Proof/` over the exported circuit
+`Formal/Circuits/Rsa2048Pkcs1Sha256HashedProof/` over the exported circuit
 (`fnv1a64:6cd9149823d46029`, 11,254 segments):
 
 * `Em.lean` bounds the encoded-message array from the 256 `require_bool` rows that pin
@@ -521,7 +521,7 @@ RFC 8017's with `digest = H(M)`, sharing `rsa2048`'s key (157,438 rows in the ex
   `XVerify.lean`'s `x_verify_wide` gives
   `2^2047 ≤ n < 2^2048 ∧ sig < n ∧ EM ≡ sig^65537 (mod n)`; `x_verify_wide_full` adds
   `EM < n`, and `x_end_to_end_canonical` states the check a PKCS#1 verifier runs,
-  `sig^65537 mod n = EM` (the analogue of `Rsa2048/VerifyWide.lean`'s
+  `sig^65537 mod n = EM` (the analogue of `Rsa2048Pkcs1Sha256/VerifyWide.lean`'s
   `rsa_verify_equation`).
   `x_chain_congruence_em` is the same relation in the RFC 8017 form.
 * `XConvert.lean` connects the chain's converted 25×82 limbs to the public input:
@@ -616,7 +616,7 @@ such a key. See
   `GroupedColumnsSquareGadget.rows_eq`), and the composition itself — `square_lazy`,
   `fused_final`, `convert_wide`, `bytes_to_wide`, `minus_one`, the `n_top`/EM pin,
   `verify_wide` — is stated end to end: the byte path
-  (`Rsa2048/VerifyWide.lean`'s `verify_wide_spec`), the words path (`w_verify_wide`) and
+  (`Rsa2048Pkcs1Sha256/VerifyWide.lean`'s `verify_wide_spec`), the words path (`w_verify_wide`) and
   the in-circuit-hash path (`x_verify_wide_full`), all in §2.18. What remains unaudited is
   outside those proofs: key validity (oddness/semiprimality) is a caller/allowlist
   precondition, and the host wiring (input assembly, key allowlisting, proof and

@@ -60,7 +60,7 @@ below say which is which**: some are *end-to-end* (a theorem about the whole cir
 satisfying assignments, e.g. RSA-2048's three entry points), others are per-op proofs
 plus KATs (e.g. SHA-256's compression: its `Ch`/`Maj`/`Σ`/`σ` rows are the proven
 templates, and the whole-circuit composition is proved only per circuit, for
-`examples/rsa2048_sha256`). Coverage (theorem names → modules):
+`examples/rsa2048_pkcs1_sha256_hashed`). Coverage (theorem names → modules):
 
 * **Gadget templates (proofs over the exported rows)** — each `#[gadget]` harness under
   `formal/templates/` has `Xark.Templates.<Gadget>.soundness` over the rows the frontend
@@ -89,13 +89,13 @@ templates, and the whole-circuit composition is proved only per circuit, for
   per-circuit composition in the next bullet.
 * **RSA-2048 (PKCS#1 v1.5, SHA-256, `e = 65537`)** — the circuit family whose *whole
   composition* is proved, end to end over the exported rows. Byte path
-  (`examples/rsa2048`): `Formal/Circuits/Rsa2048/*` (`verify_wide_spec`: 2048-bit `n`,
+  (`examples/rsa2048_pkcs1_sha256`): `Formal/Circuits/Rsa2048Pkcs1Sha256/*` (`verify_wide_spec`: 2048-bit `n`,
   `sig < n`, `EM < n`, `EM ≡ sig^65537 (mod n)`; `chain_congruence_public` for the octet
   statement; `rsa_verify_equation`, `sig^65537 mod n = EM`;
   `Rfc8017.verifySignature_true` against RFC 8017's verifier). Whole-number path
-  (`examples/rsa2048_words`): `w_verify_wide`, no hypothesis — the terminal call's EM
-  array bound is `WordsEm.w_hEm`. In-circuit-hash path (`examples/rsa2048_sha256`):
-  `Rsa2048Sha256Proof/XVerify.lean`'s `x_verify_wide_full` and
+  (`examples/rsa2048_pkcs1_sha256_words`): `w_verify_wide`, no hypothesis — the terminal call's EM
+  array bound is `WordsEm.w_hEm`. In-circuit-hash path (`examples/rsa2048_pkcs1_sha256_hashed`):
+  `Rsa2048Pkcs1Sha256HashedProof/XVerify.lean`'s `x_verify_wide_full` and
   `x_end_to_end_canonical`, and `Digest.lean`'s `x_digest_bit` (the 256 digest-bit
   variables are the bits of `Xark.Sha256Spec.sha256` of the private message bits),
   `x_end_to_end` and `x_kat` — so for that one 53-byte message the digest is proved

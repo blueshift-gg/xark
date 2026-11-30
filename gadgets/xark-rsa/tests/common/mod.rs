@@ -19,7 +19,7 @@ pub fn byte_program() -> primitive::PrimitiveProgram {
     c.program()
 }
 
-/// The whole-number (17×121) path (`examples/rsa2048_words`'s circuit).
+/// The whole-number (17×121) path (`examples/rsa2048_pkcs1_sha256_words`'s circuit).
 pub fn typed_program() -> primitive::PrimitiveProgram {
     let src =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/rsa2048_typed.rs");

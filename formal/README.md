@@ -329,7 +329,7 @@ the rows the frontend really emits, and CI fails when the code drifts from them.
 | `Xark.Rsa.Em.{em82_eq, em}` | — (`Formal/RsaEm.lean`): `xark_rsa::sha256_em_bits_82`, the PKCS#1 v1.5 encoded message | `em82_eq`: `EM82_CONST`'s integer is the RFC 8017 prefix `00 01 ‖ FF^202 ‖ 00 ‖ 30 31 30 0d … 04 20`, checked by `decide +kernel` against the limb literals quoted from the Rust; `em`: adding the digest's 256 bits gives `prefix + Σ_{j<256} bits j · 2^j` (82 bits per limb, the DigestInfo body starting at bit 256) |
 | `Xark.Circuit.{shadow_toF, shadow_eq_of_eval, val_of_mul, shadow_of_products}` | — (`Formal/Shadow.lean`): a linear combination's integer shadow, over any variable type | `shadow_toF`: the field value is the shadow read in `F` (`Σ coeffs · variables`, no bound); `shadow_eq_of_eval`: if that value is the cast of an integer `z` and both shadow and `z` are below `r`, the shadow *is* `z` — a wrap would leave `[0, r)`; `val_of_mul`: a product row's output representative is the product; `shadow_of_products`: a combination whose variables are all product rows' outputs has, as its shadow, the same combination with each variable replaced by its factors' product. These turn a call's plugs into integers, which is the hinge of the composition |
 | `Xark.Circuits.{step_call_spec, q_call_spec, r_call_spec}` | any `.call` segment of a circuit whose template is the rsa gadget (`Formal/RsaCalls.lean`) | `sat_call` gives the call's template a satisfying assignment, so the gadget's `spec` applies at the call site; `mul_row_value` reads a frontend product row as `σ t = A·B` |
-| `Xark.Circuits.{step_calls_bounded, q_calls_bounded, r_calls_bounded}` and `rsa2048_{step,q,r}_calls` | the production circuit (`Formal/Rsa2048Calls.lean`), over `callsOf template C` | under **any** satisfying assignment of `Rsa2048.circuit`, each of its 408 `grouped_column_step` calls has its carry below `2^89` and pinned, its 17 `range_check_q` calls have 24 limbs `< 2^82` and a top `< 2^81`, its 16 `range_check_r` calls a top `< 2^80`; the three counts are `decide +kernel`. Not yet: grouping the 24 step calls of one `grouped_columns` into `carry_spec_of_steps` and the columns' convolution, then the chain |
+| `Xark.Circuits.{step_calls_bounded, q_calls_bounded, r_calls_bounded}` and `rsa2048_{step,q,r}_calls` | the production circuit (`Formal/Rsa2048Pkcs1Sha256Calls.lean`), over `callsOf template C` | under **any** satisfying assignment of `Rsa2048Pkcs1Sha256.circuit`, each of its 408 `grouped_column_step` calls has its carry below `2^89` and pinned, its 17 `range_check_q` calls have 24 limbs `< 2^82` and a top `< 2^81`, its 16 `range_check_r` calls a top `< 2^80`; the three counts are `decide +kernel`. Not yet: grouping the 24 step calls of one `grouped_columns` into `carry_spec_of_steps` and the columns' convolution, then the chain |
 | `Xark.Rsa.GroupedColumns.carry_spec_of_steps` | — (`Formal/GroupedColumns.lean`): the Rust loop's `if j = 0 then 2^88 else k (j-1)` shape | one integer equation per step plus the top row give `CarrySpec`, which `soundness` then turns into the column identity |
 | `Xark.Rsa.Chain.{n_bits, squarings, chain}` | — (`Formal/RsaChain.lean`): `verify_wide`'s top level, over ℤ | `n_bits`: low limbs below `2^82` and a top limb `2^79 + t` (`t < 2^79`, what `n_top = 2^79` pins) make the modulus 2048 bits (`2^2047 ≤ n < 2^2048`); `squarings`: a step congruent to `a ↦ a·a` iterates to `a^(2^k)`; `chain`: 16 squarings plus `acc·sig = q·n + em` give `em ≡ sig^65537 (mod n)` — RSA verification with `e = 65537`, from the step identities `square_lazy`/`fused_final` prove |
 
@@ -366,11 +366,11 @@ a few MB committed. It exports at all because the carry is a witness: with the o
 carry the same export was 30 MB, since each step's plug nested the previous output's
 linear combination. Its calls' counts (16 `grouped_columns_square` + 1 `grouped_columns`, 17
 `range_check_q`, 16 `range_check_r`) and their per-call contracts are theorems
-(`Formal/Rsa2048Calls.lean`), the two chain gadgets' contracts are proven row by row
+(`Formal/Rsa2048Pkcs1Sha256Calls.lean`), the two chain gadgets' contracts are proven row by row
 (`Formal/GroupedColumnsGadget.lean`, `Formal/GroupedColumnsSquareGadget.lean`), and
 every call's `Assumptions` are vacuous for these gadgets. The 17-call assembly (the
 chain's limb vectors across calls, the q/r bounds) and the top-level statement are also
-proved: `Formal/Circuits/Rsa2048/VerifyWide.lean`'s `verify_wide_spec`
+proved: `Formal/Circuits/Rsa2048Pkcs1Sha256/VerifyWide.lean`'s `verify_wide_spec`
 (`2^2047 ≤ n < 2^2048`, `sig < n`, `EM < n`, `EM ≡ sig^65537 (mod n)`) and
 `rsa_verify_equation` (`sig^65537 mod n = EM`). The 17×121 words circuit and the
 in-circuit-hash example have the corresponding statements (`w_verify_wide`,
@@ -540,7 +540,7 @@ trace:
 ```sh
 # from formal/
 for n in 0 1 2 3 4 5; do
-  lake build Formal.Circuits.Rsa2048Sha256Proof.RoundsChecks$n
+  lake build Formal.Circuits.Rsa2048Pkcs1Sha256HashedProof.RoundsChecks$n
 done
 lake build   # replays the traced modules in about two minutes
 ```

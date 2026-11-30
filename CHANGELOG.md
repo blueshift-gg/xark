@@ -18,31 +18,31 @@ again. See the toolchain policy in [docs/toolchain.md](docs/toolchain.md#toolcha
   the exponent and the gadget fixes `e = 65537`) run through both entry points by
   `tests/cavp.rs`, plus a differential test against RustCrypto's `rsa` crate for the
   vectors and for freshly generated keys.
-- `examples/rsa2048`: the byte-input example and generated KAT; 125,856 constraints
+- `examples/rsa2048_pkcs1_sha256`: the byte-input example and generated KAT; 125,856 constraints
   (157,451 before the golf; the group carry is a witnessed `num / 2^164` pinned by
   two rows, which the export below needs).
 - The words (17×121) circuit's Lean composition is complete, as
-  `Formal/Circuits/Rsa2048/Words*.lean`: the input-reader bounds, the `convert_wide`
+  `Formal/Circuits/Rsa2048Pkcs1Sha256/Words*.lean`: the input-reader bounds, the `convert_wide`
   value identity and the 2048-bit modulus, `minus_one(n) = n − 1` and `sig < n`, the
   16 square identities, the chain congruence `EM ≡ sig^65537 (mod n)`, and the
   terminal call's EM array bound. The end-to-end 17×121 statement is proved with no
   hypothesis (`w_verify_wide`); the `digest = H(M)` composition is the separate
-  `examples/rsa2048_sha256` example's, whose digest is computed in-circuit.
-- `examples/rsa2048_words`: the whole-number 17×121 entry point (`verify_sha256`),
-  sharing `rsa2048`'s generated RSA vector. The modulus and signature are
+  `examples/rsa2048_pkcs1_sha256_hashed` example's, whose digest is computed in-circuit.
+- `examples/rsa2048_pkcs1_sha256_words`: the whole-number 17×121 entry point (`verify_sha256`),
+  sharing `rsa2048_pkcs1_sha256`'s generated RSA vector. The modulus and signature are
   input-reader-range-checked `Bignum<17, 121>` limbs that `convert_wide` re-limbs to
   the 25×82 chain; the digest is the 32 public bytes, so this entry point proves the
   RSA relation for that digest, not that the digest is any message's SHA-256. Its
   `require_lt` LC plugs are the one coverage allowlist entry the example adds (the
   caller's limb bounds are `convert_wide`'s range rows). The circuit is exported and
   hash-gated (`fnv1a64:1758a6b6ad3aeb24`, 139,868 rows in 89 segments).
-- `examples/rsa2048_sha256`: the digest is computed in-circuit. A private 53-byte
+- `examples/rsa2048_pkcs1_sha256_hashed`: the digest is computed in-circuit. A private 53-byte
   message goes through `xark_sha256::sha256` (one padded block), and its eight
   32-bit words feed `xark_rsa::verify_sha256_words`, so the statement is RFC 8017's
   RSA relation with `digest = H(M)`; 157,438 rows and 156,460 constraints, sharing
-  `rsa2048`'s key. The circuit is exported and hash-gated
+  `rsa2048_pkcs1_sha256`'s key. The circuit is exported and hash-gated
   (`fnv1a64:6cd9149823d46029`, 11,254 segments), and its Lean side is complete in
-  `Formal/Circuits/Rsa2048Sha256Proof/`: `x_hEm` bounds the terminal call's `r`
+  `Formal/Circuits/Rsa2048Pkcs1Sha256HashedProof/`: `x_hEm` bounds the terminal call's `r`
   array from the 256 `require_bool` rows, `xchainEm_eq` reads the encoded message
   as `EM_PREFIX + Σ_j digestBit_j·2^j`, and `Transport.lean`/`XVerify.lean` transfer
   the proved words composition along the tail's single piecewise
@@ -78,10 +78,10 @@ again. See the toolchain policy in [docs/toolchain.md](docs/toolchain.md#toolcha
   to the same 2048-bit number in the other limb width), and `bytes_to_wide`'s
   packing (`Formal/RsaBytes.lean`: the 25 limbs recombine to the bit string and
   the big-endian byte string is that same value), and the whole circuit as
-  segments (`Formal/Circuits/Rsa2048.lean`: 125,856 rows in 597 segments,
+  segments (`Formal/Circuits/Rsa2048Pkcs1Sha256.lean`: 125,856 rows in 597 segments,
   hash-gated by `CircuitHash.lean`), and the EM vector (`Formal/RsaEm.lean`: the
   constant is the RFC 8017 prefix, checked by `decide +kernel`), and its calls'
-  contracts at the circuit level (`Formal/Rsa2048Calls.lean`: 17 chain calls
+  contracts at the circuit level (`Formal/Rsa2048Pkcs1Sha256Calls.lean`: 17 chain calls
   (16 `grouped_columns_square`, 1 general `grouped_columns`) whose product rows
   give the integer identity, 17 + 16 range-checked limb vectors, counts by
   `decide +kernel`), the two chain gadgets themselves
@@ -92,10 +92,10 @@ again. See the toolchain policy in [docs/toolchain.md](docs/toolchain.md#toolcha
   integers (`Formal/Shadow.lean`), so each step needs only the arithmetic bound on
   its numerator (`carry_of_sat_shadow`). The 17-call assembly that instantiates
   those identities is Lean-proved too (`docs/security.md` §2.18). The
-  markers regroup `rsa2048`'s keyed rows (its flat rows are unchanged), so a key
+  markers regroup `rsa2048_pkcs1_sha256`'s keyed rows (its flat rows are unchanged), so a key
   made for the example before this change must be made again; no released key
   used it.
-- Lean composition of that circuit (`Formal/Circuits/Rsa2048/Verify.lean`,
+- Lean composition of that circuit (`Formal/Circuits/Rsa2048Pkcs1Sha256/Verify.lean`,
   `Chain.lean`, `Packing.lean`, `PackBound.lean`, `PackBoundW.lean`, `Bits.lean`,
   `Statement.lean`, `EmBits.lean`): the 17 chain calls reached by segment index
   and their `grouped_columns(_square)` contracts, the adjacent range checks'
@@ -108,7 +108,7 @@ again. See the toolchain policy in [docs/toolchain.md](docs/toolchain.md#toolcha
   row, and `EmBytes.lean`'s `chain_congruence_public` states the congruence over
   the public bytes with the digest as the 32 public digest bytes. No circuit
   changed.
-- Lean `sig < n` for that circuit (`Formal/Circuits/Rsa2048/SigLt.lean`,
+- Lean `sig < n` for that circuit (`Formal/Circuits/Rsa2048Pkcs1Sha256/SigLt.lean`,
   `SigLt3.lean`, `SigLt4.lean`, `SigLt5.lean`): s544's `minus_one` glue rows
   (the `is_zero` bits, the borrow recurrence and `borrow_25 = 0`) telescope to
   `val (minus_one n) = chainN − 1`, and `require_lt::<25, 82>` at s545 — the
@@ -124,7 +124,7 @@ again. See the toolchain policy in [docs/toolchain.md](docs/toolchain.md#toolcha
 - `sha256_em_bits_82` is a proven gadget: it emits no rows, so its template pins the
   encoded message's 25 82-bit limb linear combinations, and `Sha256EmBits82.soundness`
   proves each output limb is `emOut` of the digest bits. `lean-export --check` is 72
-  templates, and its `rsa2048` call is covered with no assumptions (the empty-vector
+  templates, and its `rsa2048_pkcs1_sha256` call is covered with no assumptions (the empty-vector
   `Consts` obligation, no allowlist entry). No circuit changed.
 
 ## 0.5.0

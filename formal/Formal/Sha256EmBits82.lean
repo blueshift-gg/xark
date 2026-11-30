@@ -4,7 +4,7 @@ Released under the MIT license as described in the repository LICENSE.
 Authors: Blueshift Labs Limited
 -/
 import Formal.Templates.Sha256EmBits82
-import Formal.Circuits.Rsa2048.ChainBits
+import Formal.Circuits.Rsa2048Pkcs1Sha256.ChainBits
 import Formal.RsaEm
 
 set_option linter.style.header false
@@ -105,7 +105,7 @@ theorem soundness (σ : TVar → F) (h : template.Sat σ) :
   rw [outputs_eq q hq, eval_model, Xark.Rsa.Em.emOut]
   rcases lt_or_ge q 3 with h3 | h3
   · have hw : w q = 82 := by unfold w; omega
-    rw [hw, Xark.Circuits.Rsa2048.limbOf_full _ q 256 (by omega)]
+    rw [hw, Xark.Circuits.Rsa2048Pkcs1Sha256.limbOf_full _ q 256 (by omega)]
     rw [Int.cast_add, Int.cast_sum]
     refine congrArg (fun x => ((Xark.Rsa.Em.em82 q : ℤ) : F) + x) ?_
     refine Finset.sum_congr rfl fun t ht => ?_
@@ -116,7 +116,7 @@ theorem soundness (σ : TVar → F) (h : template.Sat σ) :
       ZMod.natCast_zmod_val, mul_comm]
   · rcases eq_or_lt_of_le h3 with rfl | h4
     · have hw : w 3 = 10 := by unfold w; norm_num
-      rw [hw, Xark.Circuits.Rsa2048.limbOf_small _ 3 10 (by norm_num) (by norm_num)]
+      rw [hw, Xark.Circuits.Rsa2048Pkcs1Sha256.limbOf_small _ 3 10 (by norm_num) (by norm_num)]
       rw [Int.cast_add, Int.cast_sum]
       refine congrArg (fun x => ((Xark.Rsa.Em.em82 3 : ℤ) : F) + x) ?_
       refine Finset.sum_congr rfl fun t ht => ?_
