@@ -41,9 +41,22 @@ fn publish_xark_copy(built: &std::path::Path, copy: &std::path::Path) -> std::io
         // Another test process placed its complete copy first. Leave that inode
         // in place because a running CLI can look itself up by path.
         Err(error) if error.kind() == ErrorKind::AlreadyExists => Ok(()),
+        // Some filesystems (FAT, several FUSE and network mounts) refuse hard
+        // links; the plain rename keeps the copy usable there.
+        Err(error)
+            if matches!(
+                error.kind(),
+                ErrorKind::Unsupported | ErrorKind::PermissionDenied
+            ) =>
+        {
+            fs::rename(&tmp, copy)
+        }
         result => result,
     });
-    let removed = fs::remove_file(&tmp);
+    let removed = match fs::remove_file(&tmp) {
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+        result => result,
+    };
     published?;
     removed
 }
