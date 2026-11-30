@@ -98,6 +98,23 @@ pub struct SetupArgs {
     pub domain: QapDomain,
 }
 
+impl SetupArgs {
+    /// `xark setup <path>` with no other argument.
+    pub(super) fn defaults(path: Option<PathBuf>) -> Self {
+        SetupArgs {
+            path,
+            out: None,
+            without_ptau: true,
+            deterministic_rng: None,
+            ptau_file: None,
+            phase2_seed: None,
+            uncompressed: false,
+            r1cs_form: R1csForm::Auto,
+            domain: QapDomain::Auto,
+        }
+    }
+}
+
 /// See [`SetupArgs::domain`].
 #[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum QapDomain {
@@ -218,7 +235,7 @@ fn write_row_file(out_dir: &std::path::Path, fingerprint: &str, circuit: &XarkCi
 }
 
 /// The circuit the key is generated for, as a row source.
-enum Keyed {
+pub(super) enum Keyed {
     /// The template-reduced rows, streamed straight from `circuit.xbc`.
     Bytecode(xark_groth16::BytecodeSource),
     /// The boundary-minimized program (small circuits, or a debug flat build).
@@ -226,7 +243,10 @@ enum Keyed {
 }
 
 impl Keyed {
-    fn with_source<T>(&self, f: impl FnOnce(&dyn xark_groth16::ConstraintSource) -> T) -> T {
+    pub(super) fn with_source<T>(
+        &self,
+        f: impl FnOnce(&dyn xark_groth16::ConstraintSource) -> T,
+    ) -> T {
         match self {
             Keyed::Bytecode(src) => f(src),
             Keyed::Program(circ) => f(&xark_groth16::ProgramSource::new(circ.prog())),
@@ -240,7 +260,7 @@ impl Keyed {
 /// pass. Returns `(source, form, reason, fingerprint, reduced rows, public inputs,
 /// QAP domain kind)`.
 #[allow(clippy::type_complexity)]
-fn plan_keyed(
+pub(super) fn plan_keyed(
     args: &SetupArgs,
     project: &XarkProject,
     form: R1csForm,

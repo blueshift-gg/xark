@@ -14,6 +14,7 @@ mod end_to_end;
 mod export;
 mod fuzz;
 mod host;
+mod iden3;
 mod init;
 mod keyed_rows;
 mod minimize_analysis;

@@ -40,6 +40,7 @@ pub mod client;
 pub mod completions;
 pub mod doctor;
 pub mod export;
+pub mod iden3;
 pub mod inspect;
 pub mod profile;
 pub mod project;

@@ -152,6 +152,44 @@ jobs:
       - name: grumpkin_reference builds
         run: cd examples/grumpkin_reference && cargo build --release
 
+  gnark-bench:
+    # The benchmark against gnark (`benches/gnark/`) is outside the workspace, so
+    # this is where its circuits are tested and its script is run, one proof a
+    # measurement: the numbers are not looked at, only that every line of the
+    # table still comes out. It is also the one place another prover takes what
+    # `xark export --format iden3` writes: gnark sets up from the rows, proves from
+    # the witness and verifies the proof, for six circuits. It needs Go and the
+    # network for gnark's modules, which keeps it out of ci.yml.
+    name: iden3 export proved by gnark (the benchmark)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Install stable Rust + wasm32
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.25"
+          cache-dependency-path: benches/gnark/go/go.sum
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+      - name: go vet (the benchmark's gnark programs)
+        run: cd benches/gnark/go && go vet ./...
+      - name: xark test (the benchmark's circuits)
+        run: |
+          cargo build --release -p xark-cli
+          for c in poseidon2_chain sha256_1024 keccak256_1024; do
+            target/release/xark test "benches/gnark/$c"
+          done
+      - name: benches/gnark/run.sh (one proof a measurement)
+        run: benches/gnark/run.sh 1
+
   publish-dry:
     # A crates.io release rehearsal: every publishable crate is packaged and built
     # from its own `.crate`, as crates.io will see it (`cargo xtask publish --dry-run`).

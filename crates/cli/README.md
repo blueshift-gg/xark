@@ -44,7 +44,7 @@ party has to be trusted for, use `xark ceremony`.
 | `ceremony` | Runs a multi-party trusted setup |
 | `prove` | Solves the witness from `--inputs` and makes a proof |
 | `verify` | Checks a proof against the verifying key |
-| `export` | Writes the Solana verifier crate, with the key embedded |
+| `export` | Writes the Solana verifier crate, with the key embedded (`--format iden3`: the circuit as the `circuit.r1cs` snarkjs, rapidsnark and gnark tooling read, see [docs/iden3.md](https://github.com/blueshift-gg/xark/blob/master/docs/iden3.md)) |
 | `client` | Writes a typed TypeScript client |
 | `clean` | Removes xark's build output |
 | `completions` | Prints shell completions |

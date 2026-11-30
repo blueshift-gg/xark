@@ -12,6 +12,14 @@ byte-identical to arkworks', as the tests check. No circuit changed.
 
 ### Changes
 
+- `xark export --format iden3` writes a circuit for other Groth16 provers, in
+  the formats circom writes and snarkjs and rapidsnark read: the keyed rows as
+  `circuit.r1cs` and, with `--inputs`, the solved witness as `witness.wtns`. The
+  circuit is still compiled and its witness solved by xark; the keys and proofs
+  are the other prover's. See [docs/iden3.md](docs/iden3.md), and
+  [benches/gnark/](benches/gnark/README.md) for constraint counts and proving
+  times against arkworks, gnark on the exported files, and a circuit written in
+  gnark. No circuit changed.
 - A proof is no longer verified against its key before it is returned: its
   soundness doesn't depend on that, and a verifier checks it anyway. `xark prove
   --verify`, `{ verify: true }` in the wasm prover's options (`prove` takes
